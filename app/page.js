@@ -1,6 +1,7 @@
 import Nav from "./components/Nav";
 import DotPortrait from "./components/DotPortrait";
 import Reveal from "./components/Reveal";
+import RideForm from "./components/RideForm";
 import portrait from "../public/images/amar-portrait.jpg";
 import {
   profile,
@@ -266,9 +267,28 @@ export default function Home() {
           </div>
         </section>
 
+        {/* ───────── RIDE ───────── */}
+        <section id="ride" className="wrap section">
+          <Label n="06">Ride with me</Label>
+          <div className="ride">
+            <Reveal className="ride-intro">
+              <h2 className="section-title">
+                Up for a <em>ride</em>?
+              </h2>
+              <p>
+                Weekend runs, sunrise hills, or a longer trip on the Speed 400 — if you ride
+                around Bengaluru and want company, drop a note.
+              </p>
+            </Reveal>
+            <Reveal className="ride-card" delay={100}>
+              <RideForm />
+            </Reveal>
+          </div>
+        </section>
+
         {/* ───────── CONTACT ───────── */}
         <section id="contact" className="wrap section contact">
-          <Label n="06">Contact</Label>
+          <Label n="07">Contact</Label>
           <Reveal as="h2" className="contact-title">
             Let&apos;s build something
             <br />

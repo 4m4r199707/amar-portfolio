@@ -11,7 +11,7 @@ import "./globals.css";
 const base = process.env.NEXT_PUBLIC_BASE_PATH || "";
 
 export const metadata = {
-  metadataBase: new URL("https://4m4r199707.github.io"),
+  metadataBase: new URL("https://buildwithamar.com"),
   title: "Amar Kumara — Full-stack engineer & AI builder",
   description:
     "Senior Software Engineer and Platform Lead at Tredence. Full-stack (Node, React, PostgreSQL, Azure) building AI agents into enterprise platforms.",
