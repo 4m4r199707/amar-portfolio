@@ -118,7 +118,12 @@ Exports: `profile`, `stats`, `about`, `experience`, `projects`, `stack`, `offlin
 - `profile.links` — github, site, linkedin, email, resume. Any empty string hides its button.
 - `projects[].href` — empty string → card is not a link and shows no "Visit".
 - `projects[].status` — free text badge; `LIVE` gets the blinking dot.
-- `experience[]` — `points` and `tags` may be empty arrays.
+- `experience[]` — `points` and `tags` may be empty arrays. `logo: { src, h }` (h = px height
+  in the strip) or `null` → company name shown as a Doto wordmark. Logos live in
+  `public/images/logos/` and are forced white by CSS (`.logo-img`). Sources: Tredence and
+  Contriver/DSATM from their own sites; Infosys and Intel SVGs from Wikimedia Commons;
+  Contriver/DSATM PNGs were pre-whitened (shadow and DSATM's affiliation line removed).
+  CSSI Global has no logo (no official site found).
 
 ### Where the content came from
 - **LinkedIn** (linkedin.com/in/amar-kumara): headline, About, role titles/dates,

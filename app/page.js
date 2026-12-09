@@ -144,10 +144,33 @@ export default function Home() {
         {/* ───────── EXPERIENCE ───────── */}
         <section id="work" className="wrap section">
           <Label n="02">Experience</Label>
+          <Reveal className="logo-strip">
+            <span className="logo-strip-k">Where I&apos;ve worked &amp; studied</span>
+            <ul aria-label="Companies and institutions">
+              {experience
+                .filter((e, i, all) => all.findIndex((x) => x.company === e.company) === i)
+                .map((e) => (
+                  <li key={e.company} title={e.company}>
+                    {e.logo ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img className="logo-img" src={e.logo.src} alt={e.company} style={{ height: e.logo.h }} loading="lazy" />
+                    ) : (
+                      <span className="logo-word">{e.company}</span>
+                    )}
+                  </li>
+                ))}
+            </ul>
+          </Reveal>
           <ol className="timeline">
             {experience.map((e) => (
               <Reveal as="li" key={`${e.company}-${e.period}`} className="tl-item">
-                <div className="tl-period">{e.period}</div>
+                <div className="tl-period">
+                  {e.period}
+                  {e.logo && (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img className="logo-img tl-logo" src={e.logo.src} alt="" style={{ height: Math.round(e.logo.h * 0.8) }} loading="lazy" />
+                  )}
+                </div>
                 <div className="tl-main">
                   <h3>
                     {e.company}

@@ -40,6 +40,7 @@ export const experience = [
   {
     period: "Apr 2025 — Now",
     company: "Tredence",
+    logo: { src: `${base}/images/logos/tredence.svg`, h: 26 },
     role: "Associate Manager · Platform Engineering",
     points: [
       "Platform lead for PEAQ (~400 active projects): own architecture, Node.js/Express services, PostgreSQL, the React front end and Azure infrastructure (AKS, Functions, Key Vault).",
@@ -54,6 +55,7 @@ export const experience = [
   {
     period: "Mar 2022 — Mar 2025",
     company: "Tredence",
+    logo: { src: `${base}/images/logos/tredence.svg`, h: 26 },
     role: "Senior Software Development Engineer · HealthEM.AI",
     points: [
       "Full-stack engineer on HealthEM.AI, Tredence's healthcare-AI care-management platform handling PII/PHI at scale.",
@@ -66,6 +68,7 @@ export const experience = [
   {
     period: "Nov 2019 — Mar 2022",
     company: "Infosys",
+    logo: { src: `${base}/images/logos/infosys.svg`, h: 26 },
     role: "System Engineer → Senior System Engineer · Verizon",
     points: [
       "Built and maintained the Angular application for Verizon's settlements gateway, plus React UI screens.",
@@ -76,6 +79,7 @@ export const experience = [
   {
     period: "Jul — Aug 2019",
     company: "Contriver",
+    logo: { src: `${base}/images/logos/contriver.png`, h: 26 },
     role: "Course Instructor · Freelance",
     points: ["Taught web development to engineering students."],
     tags: [],
@@ -83,6 +87,7 @@ export const experience = [
   {
     period: "Jun — Aug 2018",
     company: "Intel",
+    logo: { src: `${base}/images/logos/intel.svg`, h: 26 },
     role: "Machine Learning Intern",
     points: [
       "Built heart-disease classification models with scikit-learn — decision trees, SVM and neural networks — and combined them to predict on real-time data.",
@@ -92,6 +97,7 @@ export const experience = [
   {
     period: "Jan — Feb 2018",
     company: "CSSI Global",
+    logo: null, // no official logo found; shown as a wordmark
     role: "Web Developer Intern",
     points: [],
     tags: [],
@@ -99,6 +105,7 @@ export const experience = [
   {
     period: "2015 — 2019",
     company: "DSATM, Bengaluru",
+    logo: { src: `${base}/images/logos/dsatm.png`, h: 32 },
     role: "B.E. Information Science & Engineering",
     points: [],
     tags: ["Azure Fundamentals (AZ-900)", "Infosys Certified Agile Developer", "Advanced JavaScript"],
