@@ -28,12 +28,12 @@ export const stats = [
   { value: "07+", label: "Years shipping full-stack" },
   { value: "95%", label: "API latency cut on PEAQ" },
   { value: "~400", label: "Active projects on the platform I lead" },
-  { value: "27K", label: "Lines of TypeScript, shipped solo" },
+  { value: "69K", label: "Lines of TypeScript in FinCircle, built solo" },
 ];
 
 export const about = [
   "As Platform Lead at Tredence, I own engineering for PEAQ — the company's internal project-management and delivery-excellence platform. Architecture, backend, security, cloud infrastructure, and now its GenAI capabilities: end to end.",
-  "Outside work I ship AI products the same way: a GitHub PR review agent that runs Claude models in parallel, and a multi-tenant finance platform that's live in production. My focus now is AI agents, RAG, evaluation and guardrails — on top of platforms that are secure, observable and actually used.",
+  "Outside work I ship AI products the same way: a GitHub PR review agent that runs Claude models in parallel, and a 69K-line household finance platform that's live in production. My focus now is AI agents, RAG, evaluation and guardrails — on top of platforms that are secure, observable and actually used.",
 ];
 
 export const experience = [
@@ -109,11 +109,11 @@ export const projects = [
   {
     id: "01",
     name: "FinCircle",
-    kind: "AI-powered personal finance platform",
+    kind: "AI-powered household finance platform",
     status: "LIVE",
     summary:
-      "A multi-tenant money platform for households, built solo. Expenses, income, budgets, investments, net worth and trips, shared inside \"circles\" — with LLM insights, free-text auto-categorisation and a Telegram bot for quick entry. Offline-first: an IndexedDB queue with client-generated UUIDs makes every sync idempotent.",
-    stack: ["TypeScript", "React", "Node.js", "Express", "PostgreSQL", "Oracle Cloud", "LLMs", "Telegram"],
+      "A household's whole financial picture, shared inside a \"circle\": expenses, income, budgets, net worth, investments with live AMFI and Yahoo prices, insurance, cost-splitting and a trip planner with a 3D travel globe. A Claude-powered assistant answers questions and makes changes only after you confirm; cash-flow forecasts run what-if scenarios; bank statements import privately; a Telegram bot handles quick entry. Offline-first, and every AI feature degrades gracefully. 107 commits since July 2026, on a 1 GB free-tier VM with nightly off-site backups.",
+    stack: ["TypeScript", "React 19", "Express", "PostgreSQL 16", "Zod", "Claude", "grammy", "Docker", "Nginx"],
     href: "https://expenses.buildwithamar.com",
   },
   {
@@ -122,8 +122,8 @@ export const projects = [
     kind: "Multi-model GitHub PR agent",
     status: "LIVE",
     summary:
-      "Listens for GitHub pull requests, fetches the diff, and runs Claude Sonnet and Haiku in parallel. A synthesis layer matches findings by vulnerability type and line proximity, splits them into high-confidence and needs-review, and posts the verdict back to the PR. Started as a three-agent Node/React system; rebuilt in Python.",
-    stack: ["Python", "FastAPI", "asyncio", "Claude", "GitHub API", "Nginx", "GitHub Actions"],
+      "Listens for GitHub pull requests, fetches the diff, and runs Claude Sonnet and Haiku in parallel. A synthesis layer matches findings by vulnerability type and line proximity, splits them into high-confidence and needs-review, and posts the verdict back to the PR. Version one was three Claude agents on Node and React (security and code-quality reviewers in parallel, then an explainer); version two is this leaner Python rebuild.",
+    stack: ["Python", "FastAPI", "asyncio", "Claude", "GitHub API", "Docker", "Nginx", "GitHub Actions"],
     href: "https://buildwithamar.com",
   },
   {
@@ -138,16 +138,26 @@ export const projects = [
   },
   {
     id: "04",
-    name: "Predictive Risk Engine",
-    kind: "RAG proof of concept",
+    name: "Project Risk Monitor",
+    kind: "RAG service",
     status: "POC",
     summary:
-      "Embeds a new project's description, finds the most similar past projects in pgvector, and has an LLM predict delivery risks grounded in what went wrong before. Deliberately framework-free so every step is explainable.",
-    stack: ["Python", "pgvector", "text-embedding-3-small", "gpt-4o-mini", "Docker"],
+      "Every time a project is created or updated, a background job embeds it, pulls the three most similar past projects from pgvector, and has an LLM predict delivery risks with root causes grounded in what went wrong before. A live dashboard ranks projects by risk. Deliberately framework-free so every step is explainable.",
+    stack: ["Python", "FastAPI", "pgvector", "Gemini 2.5 Flash", "gemini-embedding-001", "Docker"],
     href: "",
   },
   {
     id: "05",
+    name: "Kubernetes CI/CD Lab",
+    kind: "DevOps playground",
+    status: "LAB",
+    summary:
+      "A React and Express app containerised with Docker and shipped through separate GitHub Actions pipelines for frontend and backend into Kubernetes deployments behind an ingress.",
+    stack: ["Docker", "Kubernetes", "GitHub Actions", "React", "Express"],
+    href: "",
+  },
+  {
+    id: "06",
     name: "WiFi Hotspot Radar",
     kind: "Desktop tool",
     status: "TOOL",
@@ -159,11 +169,11 @@ export const projects = [
 ];
 
 export const stack = [
-  { group: "AI", items: ["Claude API", "OpenAI API", "AI agents", "RAG", "pgvector", "Embeddings"] },
+  { group: "AI", items: ["Claude API", "OpenAI API", "Gemini API", "AI agents", "RAG", "pgvector"] },
   { group: "Backend", items: ["Node.js", "Express", "TypeScript", "Python", "FastAPI", "PostgreSQL"] },
   { group: "Frontend", items: ["React", "Redux", "Next.js", "Angular", "HTML / CSS"] },
   { group: "Security", items: ["Entra ID SSO", "RBAC", "JWT", "AES-256-CBC", "Key Vault", "OWASP"] },
-  { group: "Cloud", items: ["Azure", "AKS", "Functions", "Docker", "Nginx", "Oracle Cloud", "GitHub Actions"] },
+  { group: "Cloud", items: ["Azure", "AKS", "Functions", "Docker", "Kubernetes", "Nginx", "Oracle Cloud", "GitHub Actions"] },
 ];
 
 export const offline = [

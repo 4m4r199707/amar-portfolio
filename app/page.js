@@ -180,7 +180,7 @@ export default function Home() {
             {projects.map((p, i) => {
               const Card = p.href ? "a" : "div";
               return (
-                <Reveal key={p.id} delay={(i % 2) * 80} className={i === 0 ? "span-2" : ""}>
+                <Reveal key={p.id} delay={(i % 2) * 80} className={i === 0 || (i === projects.length - 1 && (projects.length - 1) % 2 === 1) ? "span-2" : ""}>
                   <Card
                     className={`project ${p.href ? "is-link" : ""}`}
                     {...(p.href ? { href: p.href, target: "_blank", rel: "noreferrer" } : {})}
