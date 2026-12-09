@@ -203,3 +203,22 @@ Backups of the old root config: `/home/ubuntu/buildwithamar.com.nginx.bak-*`.
 
 GitHub Pages is disabled for this repo; don't re-add a `CNAME` file or the Pages workflow.
 The "AI Security Code Reviewer" card links to `https://review.buildwithamar.com`.
+
+## 10. In progress — paused 2026-12-09 (resume here)
+
+**Ride-invite form → Telegram** (commit `9214764`, NOT pushed on purpose):
+- Done: `app/components/RideForm.jsx`, "[06] Ride with me" section + nav link; endpoint
+  `server/ride-notify/server.mjs` running on the VM as docker container `portfolio-ride`
+  (node:20-alpine, user 1000, read-only, 127.0.0.1:4100, code at `/opt/portfolio-ride`,
+  secrets dir `/etc/portfolio-ride/`). Nginx `location /api/ride` (rate limit zone in
+  `/etc/nginx/conf.d/portfolio-ride.conf`). Health: `https://buildwithamar.com/api/ride/health`.
+- Waiting on Amar: create bot with @BotFather, save token to `/etc/portfolio-ride/bot_token`
+  (PowerShell one-liner was given; token must never be pasted in chat or committed),
+  then press Start on the bot.
+- Then: read chat id via the bot's getUpdates ON THE VM (don't print the token), write
+  `/etc/portfolio-ride/chat_id` (owner 1000:1000, mode 600), send a test, push `main` to deploy.
+- Updating server code is manual (not in CI): copy server.mjs to `/opt/portfolio-ride/`, then
+  `sudo docker restart portfolio-ride`.
+
+**Photography page:** not started. Amar chose "link to Instagram + a few hand-picked shots".
+Need his Instagram handle and the photo files (strip GPS/EXIF before publishing).
