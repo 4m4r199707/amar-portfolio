@@ -146,7 +146,7 @@ export default function Home() {
           <Label n="02">Experience</Label>
           <ol className="timeline">
             {experience.map((e) => (
-              <Reveal as="li" key={e.company} className="tl-item">
+              <Reveal as="li" key={`${e.company}-${e.period}`} className="tl-item">
                 <div className="tl-period">{e.period}</div>
                 <div className="tl-main">
                   <h3>

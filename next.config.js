@@ -1,7 +1,6 @@
 /** @type {import('next').NextConfig} */
-// Static export for GitHub Pages. The site lives under /amar-portfolio in production.
-const isProd = process.env.NODE_ENV === "production";
-const basePath = isProd ? "/amar-portfolio" : "";
+// Static export for GitHub Pages. Served from the root of buildwithamar.com (custom domain, see public/CNAME).
+const basePath = ""; // served from the root of buildwithamar.com
 
 module.exports = {
   output: "export",

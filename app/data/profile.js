@@ -124,7 +124,7 @@ export const projects = [
     summary:
       "Listens for GitHub pull requests, fetches the diff, and runs Claude Sonnet and Haiku in parallel. A synthesis layer matches findings by vulnerability type and line proximity, splits them into high-confidence and needs-review, and posts the verdict back to the PR. Version one was three Claude agents on Node and React (security and code-quality reviewers in parallel, then an explainer); version two is this leaner Python rebuild.",
     stack: ["Python", "FastAPI", "asyncio", "Claude", "GitHub API", "Docker", "Nginx", "GitHub Actions"],
-    href: "https://buildwithamar.com",
+    href: "https://review.buildwithamar.com",
   },
   {
     id: "03",

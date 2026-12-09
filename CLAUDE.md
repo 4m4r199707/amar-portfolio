@@ -173,3 +173,11 @@ Exports: `profile`, `stats`, `about`, `experience`, `projects`, `stack`, `offlin
 - After any change: `npm run lint` and `npm run build` must both pass before pushing.
 - Check mobile (390px) as well as desktop — the hero portrait moves above the text below 960px.
 - Don't invent facts, titles or numbers about Amar; if unsure, ask.
+
+## 9. Custom domain (prepared 2026-12-09, NOT yet live)
+- `public/CNAME` = `buildwithamar.com`; `basePath` is now `""` (the github.io/amar-portfolio URL will break once this is pushed).
+- Root domain previously served the PR Review Agent from the Oracle VM (68.233.97.202). It must move to
+  `review.buildwithamar.com` (VM Nginx `server_name`, GitHub webhook URL, DNS A record) BEFORE root DNS is switched.
+- Then: root DNS -> GitHub Pages (A 185.199.108.153 / .109.153 / .110.153 / .111.153, `www` CNAME -> 4m4r199707.github.io),
+  set custom domain + Enforce HTTPS in repo Settings -> Pages.
+- The "AI Security Code Reviewer" card links to `https://review.buildwithamar.com`.
