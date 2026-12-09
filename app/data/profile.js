@@ -26,7 +26,7 @@ export const profile = {
 
 export const stats = [
   { value: "07+", label: "Years shipping full-stack" },
-  { value: "95%", label: "API latency cut on PEAQ" },
+  { value: "75%", label: "API latency cut on PEAQ" },
   { value: "~400", label: "Active projects on the platform I lead" },
   { value: "69K", label: "Lines of TypeScript in FinCircle, built solo" },
 ];
@@ -43,7 +43,7 @@ export const experience = [
     role: "Associate Manager · Platform Engineering",
     points: [
       "Platform lead for PEAQ (~400 active projects): own architecture, Node.js/Express services, PostgreSQL, the React front end and Azure infrastructure (AKS, Functions, Key Vault).",
-      "Cut API latency by 95% through stored-procedure and query optimisation — indexing, function caching and EXPLAIN ANALYZE-driven tuning.",
+      "Cut API latency by 75% (20s to under 5s) through stored-procedure and query optimisation — indexing, function caching and EXPLAIN ANALYZE-driven tuning.",
       "Architected and built the PEAQ Microsoft Teams bot as sole engineer: proactive Monday/Friday health check-ins, role-aware routing for project leads and account heads, and GPT-4o risk and action-item generation — on Azure Functions inside a locked-down VNet.",
       "Designed hierarchical RBAC across org, vertical, account, project and practice scopes.",
       "Led the RCA and fix for intermittent 503s on AKS — autoscaler evictions, rogue CronJobs, probe and middleware ordering, secret-sync timing — and hardened scheduled jobs with PostgreSQL advisory locks.",
