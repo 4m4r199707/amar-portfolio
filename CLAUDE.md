@@ -66,7 +66,7 @@ app/
     DotPortrait.jsx      ← canvas halftone portrait, boots dot-by-dot; hover/tap shows real photo
     Reveal.jsx           ← fade-up on scroll (IntersectionObserver)
 public/
-  Amar_Kumara_CV.pdf     ← Download CV button target (contains phone number — public!)
+  (CV removed from public/ — it contained a phone number; resume link is "")
   images/amar-portrait.jpg  ← 1000×1000 crop used by DotPortrait
   images/og.jpg          ← social share image
   images/my-profile.jpg  ← original 3024² photo (source of the crop; not loaded by the page)
@@ -153,7 +153,7 @@ Exports: `profile`, `stats`, `about`, `experience`, `projects`, `stack`, `offlin
    Engineering". Site uses ISE.
 5. **Tredence titles:** LinkedIn splits Senior SDE (Mar 2022–Mar 2025) and Associate
    Manager (Apr 2025–now); CV merges them. Site follows LinkedIn.
-6. **Public CV has a phone number.** Swap `public/Amar_Kumara_CV.pdf` for a copy without
+6. **CV hidden on purpose.** `links.resume = ""` and the PDF is not in the repo (phone number). To re-enable: add a redacted PDF to `public/` and set `resume` back to `${base}/Amar_Kumara_CV.pdf`.
    it, or set `links.resume = ""`, if that shouldn't be public.
 7. **LinkedIn says FinCircle is ~27K lines;** the repo is ~69K. Update LinkedIn.
 8. **Security (not this repo):** `Desktop\Amar Learning\expenses\deploy_key*.txt` and

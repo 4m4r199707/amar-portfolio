@@ -20,7 +20,7 @@ export const profile = {
     linkedin: "https://www.linkedin.com/in/amar-kumara/",
     email: "amarkumara9707@gmail.com",
     // Set to "" to hide the Download CV button.
-    resume: `${base}/Amar_Kumara_CV.pdf`,
+    resume: "",
   },
 };
 
