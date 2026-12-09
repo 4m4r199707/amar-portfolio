@@ -1,0 +1,175 @@
+# CLAUDE.md — amar-portfolio
+
+Personal portfolio of **Amar Kumara**. Static Next.js site deployed to GitHub Pages.
+
+- Live: https://4m4r199707.github.io/amar-portfolio/
+- Repo: https://github.com/4m4r199707/amar-portfolio
+- Owner works on **Windows / PowerShell** (give PowerShell commands, not bash, when he runs them).
+
+---
+
+## 1. Current state (as of 2026-12-09)
+
+The site was fully redesigned in a claude.ai session. Four commits sit on top of the
+original `f15910d logo fixes`:
+
+| Commit | What |
+|---|---|
+| `4d34ff1` | Redesign: Nothing-inspired dot-matrix theme, all sections, single next.config.js, Next 14.2.35 |
+| `7c1817d` | CV download, email, LinkedIn; experience filled from CV |
+| `589021f` | Content from LinkedIn: roles, internships, certifications, About |
+| `1df9afa` | Projects from local repos: FinCircle scale, PR reviewer v1/v2, Risk Monitor, K8s lab |
+
+Plus the commit that adds this file.
+
+**Not yet pushed.** If `git status` shows commits ahead of `origin/main`, run
+`git push origin main` — that triggers the Pages deploy (~2 min, see Actions tab).
+
+---
+
+## 2. Stack
+
+- **Next.js 14.2.35** (App Router), **React 18**, static export (`output: "export"`).
+- Plain CSS in `app/globals.css` (only `@tailwind base` is used, for the reset —
+  no Tailwind utility classes in components).
+- Fonts are self-hosted via **@fontsource**: `doto` (dot-matrix display),
+  `space-grotesk` (body), `space-mono` (labels). No Google Fonts requests.
+- No UI libraries, no animation libraries. Animations are CSS keyframes +
+  one IntersectionObserver (`Reveal`) + one canvas (`DotPortrait`).
+
+```
+npm install
+npm run dev                      # http://localhost:3000 (no basePath in dev)
+npm run build                    # production export → out/  (basePath /amar-portfolio)
+npm run lint
+```
+
+To preview the production build with the real basePath:
+```powershell
+npm run build
+mkdir ..\preview\amar-portfolio -Force; Copy-Item out\* ..\preview\amar-portfolio -Recurse -Force
+cd ..\preview; python -m http.server 8090   # open http://localhost:8090/amar-portfolio/
+```
+
+---
+
+## 3. File map
+
+```
+app/
+  data/profile.js        ← ALL CONTENT LIVES HERE. Edit this, not the components.
+  page.js                ← page layout; maps over the data arrays
+  layout.js              ← fonts, metadata, OpenGraph (og.jpg)
+  globals.css            ← the whole design system
+  components/
+    Nav.jsx              ← pill nav, live Bengaluru clock (IST), mobile menu
+    DotPortrait.jsx      ← canvas halftone portrait, boots dot-by-dot; hover/tap shows real photo
+    Reveal.jsx           ← fade-up on scroll (IntersectionObserver)
+public/
+  Amar_Kumara_CV.pdf     ← Download CV button target (contains phone number — public!)
+  images/amar-portrait.jpg  ← 1000×1000 crop used by DotPortrait
+  images/og.jpg          ← social share image
+  images/my-profile.jpg  ← original 3024² photo (source of the crop; not loaded by the page)
+  images/logo.png, favicon.ico
+next.config.js           ← output export, basePath, trailingSlash, images.unoptimized
+.github/workflows/nextjs.yml ← build + deploy to Pages on push to main
+```
+
+### Deploy config gotchas
+- `basePath` is `/amar-portfolio` **only when NODE_ENV=production**. It's exposed as
+  `process.env.NEXT_PUBLIC_BASE_PATH` — use it for any raw asset URL (see `links.resume`
+  in profile.js). Static imports (`import x from "../public/..."`) get the basePath automatically.
+- The workflow's `actions/configure-pages` step no longer uses `static_site_generator: next`
+  (it used to inject config and conflicted with having two config files). Keep it that way;
+  all export settings live in `next.config.js`.
+- There must be only ONE next config file. `next.config.mjs` was deleted on purpose.
+
+---
+
+## 4. Design system (Nothing Phone–inspired)
+
+Keep any new section consistent with these rules:
+
+- **Palette:** black `#000`, cards `#111`, borders `#222`/`#333`, text `#f2f2f2`, muted `#8a8a8a`,
+  ONE accent: red `#ff2a1f` (`var(--red)`). Don't introduce other colours.
+- **Type:** `var(--dot)` Doto 900 for big display words (name, company names, section
+  accents, stat values); `var(--sans)` Space Grotesk for reading text; `var(--mono)`
+  Space Mono, uppercase + letter-spacing for labels, chips, buttons.
+- **Doto's "." renders as a cross.** Never put a period in Doto text — use
+  `<i className="pixel" />` (a red square full stop) instead.
+- **Section header:** `<Label n="07">Title</Label>` → `[07] TITLE ----` dotted rule.
+- **Cards / widgets:** `border-radius: 22px`, `1px solid var(--line)`, `background: var(--card)`.
+- **Chips/tags:** `.tags > span` (mono, 11px, pill).
+- **Live dot:** `<span className="dot-live" />` (blinking red).
+- **Glyph lights:** `.glyph.g1–g4` bars around the portrait frame pulse in sequence.
+- Motion respects `prefers-reduced-motion` (global rule at the bottom of globals.css).
+- Breakpoints: 960px (hero stacks, 2-col stats), 720px (mobile nav, 1-col projects), 420px.
+- Projects grid: first card spans 2 columns; the last card auto-spans 2 if it would be alone.
+
+### DotPortrait tuning (if the photo changes)
+`app/components/DotPortrait.jsx`: grid is 64 cols (46 on small screens); luminance is
+auto-levelled (4th–97th percentile) then gamma 0.8; pixels with `r>150 && r>1.7g && r>1.8b`
+render as red dots. The source image must be a square crop centred on the person.
+
+---
+
+## 5. Content model (`app/data/profile.js`)
+
+Exports: `profile`, `stats`, `about`, `experience`, `projects`, `stack`, `offline`.
+
+- `profile.links` — github, site, linkedin, email, resume. Any empty string hides its button.
+- `projects[].href` — empty string → card is not a link and shows no "Visit".
+- `projects[].status` — free text badge; `LIVE` gets the blinking dot.
+- `experience[]` — `points` and `tags` may be empty arrays.
+
+### Where the content came from
+- **LinkedIn** (linkedin.com/in/amar-kumara): headline, About, role titles/dates,
+  internships (Intel, CSSI), Contriver, certifications.
+- **CV** (`public/Amar_Kumara_CV.pdf`): Infosys Java/Spring/JMS details, HealthEM.AI
+  security details (SAS tokens, App Insights, Sanofi/Eli Lilly POCs).
+- **Local repos** (`D:\Ai Learn\...`):
+  - `Expense Tracker` → FinCircle: 107 commits (Jul–Dec 2026), ~69K lines TS, npm-workspaces
+    monorepo (api / web / telegram-bot / shared Zod), React 19 + Vite, Express, Postgres 16,
+    Claude (Haiku default, switchable provider), grammy bot, Docker Compose, nginx,
+    Oracle free-tier VM, nightly rclone backups to Google Drive. See its
+    `docs/TECHNICAL_OVERVIEW.md` and `docs/FEATURES_AND_USAGE.md` for more detail.
+  - `pr-review-agent` → PR reviewer v1 (Node/Express + React, 3 Claude Sonnet agents).
+  - `ai-code-reviewer` → PR reviewer v2 (FastAPI, Sonnet 4.5 + Haiku 4.5 via asyncio).
+  - `Recomendations` → Project Risk Monitor (FastAPI, background scoring, pgvector,
+    gemini-embedding-001 @256 dims, Gemini 2.5 Flash, TOP_K=3, live dashboard).
+  - `Desktop\Amar Learning\my-fullstack-app` → Kubernetes CI/CD lab.
+
+---
+
+## 6. Open items — need Amar's answer before changing
+
+1. **95% latency claim.** CV says "20s → under 5s — a 95% gain"; 20→5 is 75%.
+   LinkedIn and the site say 95%. Decide the true number, then fix `stats[1]`,
+   `experience[0].points[1]`, the CV and LinkedIn together.
+2. **2018 internship:** LinkedIn says *Intel Corporation, Jun–Aug 2018*; CV says
+   *DSU Innovation Lab, Jul–Aug 2018*. Site uses Intel.
+3. **SSO:** CV says Okta; LinkedIn says Entra ID. Site uses Entra ID.
+4. **Degree name:** LinkedIn "Information Technology"; CV "Information Science and
+   Engineering". Site uses ISE.
+5. **Tredence titles:** LinkedIn splits Senior SDE (Mar 2022–Mar 2025) and Associate
+   Manager (Apr 2025–now); CV merges them. Site follows LinkedIn.
+6. **Public CV has a phone number.** Swap `public/Amar_Kumara_CV.pdf` for a copy without
+   it, or set `links.resume = ""`, if that shouldn't be public.
+7. **LinkedIn says FinCircle is ~27K lines;** the repo is ~69K. Update LinkedIn.
+8. **Security (not this repo):** `Desktop\Amar Learning\expenses\deploy_key*.txt` and
+   `my-fullstack-app\kubeconfig*` are plaintext secrets. Make sure they were never
+   committed anywhere; rotate them if unsure.
+
+## 7. Ideas not yet built (optional)
+- Short case-study pages per project (`app/projects/[slug]/page.js`) with an
+  architecture diagram — FinCircle's TECHNICAL_OVERVIEW has the material.
+- Screenshots or short screen recordings on the FinCircle and PR-reviewer cards.
+- A "Writing / Notes" section if he starts building in public.
+- Custom domain (e.g. portfolio.buildwithamar.com) via a `CNAME` file in `public/` —
+  if added, set `basePath` to `""` in next.config.js.
+
+## 8. Conventions for future edits
+- Content change → edit `app/data/profile.js` only.
+- After any change: `npm run lint` and `npm run build` must both pass before pushing.
+- Check mobile (390px) as well as desktop — the hero portrait moves above the text below 960px.
+- Don't invent facts, titles or numbers about Amar; if unsure, ask.
