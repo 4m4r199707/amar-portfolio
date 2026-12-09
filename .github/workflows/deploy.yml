@@ -1,0 +1,108 @@
+# CI: lint + build on every push and pull request.
+# CD: on push to main (or manual run), ship ./out to the Oracle VM that serves
+#     https://buildwithamar.com, as a new release with an atomic symlink switch.
+#
+# Repo settings this needs (already configured):
+#   secrets.DEPLOY_SSH_KEY      private key for the unprivileged `portfolio-deploy` user
+#   secrets.DEPLOY_KNOWN_HOSTS  the VM's SSH host key (no blind trust-on-first-use)
+#   vars.DEPLOY_HOST            VM address
+#   vars.DEPLOY_USER            portfolio-deploy
+#
+# Layout on the VM:
+#   /var/www/portfolio/releases/<timestamp>-<sha>/   one folder per deploy (last 5 kept)
+#   /var/www/portfolio/current -> releases/...       what Nginx serves
+# Rollback: run this workflow manually on an older commit, or on the VM:
+#   ln -sfn releases/<older> /var/www/portfolio/current
+
+name: CI / Deploy
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+
+      - name: Restore Next.js cache
+        uses: actions/cache@v4
+        with:
+          path: .next/cache
+          key: ${{ runner.os }}-nextjs-${{ hashFiles('package-lock.json') }}-${{ hashFiles('app/**', 'public/**') }}
+          restore-keys: |
+            ${{ runner.os }}-nextjs-${{ hashFiles('package-lock.json') }}-
+
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run build
+
+      - name: Upload site
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: out
+          retention-days: 7
+
+  deploy:
+    needs: build
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    environment:
+      name: production
+      url: https://buildwithamar.com
+    concurrency:
+      group: production
+      cancel-in-progress: false
+    env:
+      HOST: ${{ vars.DEPLOY_HOST }}
+      DEPLOY_USER: ${{ vars.DEPLOY_USER }}
+      ROOT: /var/www/portfolio
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: site
+          path: out
+
+      - name: Set up SSH
+        env:
+          SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+
+      - name: Upload release
+        run: |
+          RELEASE="$(date -u +%Y%m%d%H%M%S)-${GITHUB_SHA::7}"
+          echo "RELEASE=$RELEASE" >> "$GITHUB_ENV"
+          rsync -az --delete out/ "$DEPLOY_USER@$HOST:$ROOT/releases/$RELEASE/"
+
+      - name: Switch to new release
+        run: |
+          ssh "$DEPLOY_USER@$HOST" "set -e
+            cd $ROOT
+            test -f releases/$RELEASE/index.html
+            ln -sfn releases/$RELEASE current.tmp
+            mv -Tf current.tmp current
+            ls -1dt releases/*/ | tail -n +6 | xargs -r rm -rf"
+
+      - name: Smoke test
+        run: |
+          sleep 2
+          curl -fsS --max-time 20 https://buildwithamar.com/ | grep -q "Amar Kumara"
+          echo "Live: https://buildwithamar.com ($RELEASE)"

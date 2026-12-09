@@ -1,8 +1,9 @@
 # CLAUDE.md — amar-portfolio
 
-Personal portfolio of **Amar Kumara**. Static Next.js site deployed to GitHub Pages.
+Personal portfolio of **Amar Kumara**. Static Next.js site, served by Nginx on his
+Oracle VM and deployed by GitHub Actions (GitHub Pages is switched off).
 
-- Live: https://4m4r199707.github.io/amar-portfolio/
+- Live: https://buildwithamar.com
 - Repo: https://github.com/4m4r199707/amar-portfolio
 - Owner works on **Windows / PowerShell** (give PowerShell commands, not bash, when he runs them).
 
@@ -20,10 +21,8 @@ original `f15910d logo fixes`:
 | `589021f` | Content from LinkedIn: roles, internships, certifications, About |
 | `1df9afa` | Projects from local repos: FinCircle scale, PR reviewer v1/v2, Risk Monitor, K8s lab |
 
-Plus the commit that adds this file.
-
-**Not yet pushed.** If `git status` shows commits ahead of `origin/main`, run
-`git push origin main` — that triggers the Pages deploy (~2 min, see Actions tab).
+Plus the commit that adds this file. All of it is pushed. Every push to `main` deploys
+to https://buildwithamar.com (~2 min, see the Actions tab) — see section 9.
 
 ---
 
@@ -39,16 +38,18 @@ Plus the commit that adds this file.
 
 ```
 npm install
-npm run dev                      # http://localhost:3000 (no basePath in dev)
-npm run build                    # production export → out/  (basePath /amar-portfolio)
+npm run dev                      # http://localhost:3000
+npm run build                    # production export → out/  (served from the domain root)
 npm run lint
 ```
 
-To preview the production build with the real basePath:
+Stop `npm run dev` before `npm run build` — they share `.next/` and the build fails
+with `PageNotFoundError: /_error` if both run at once.
+
+To preview the production build:
 ```powershell
 npm run build
-mkdir ..\preview\amar-portfolio -Force; Copy-Item out\* ..\preview\amar-portfolio -Recurse -Force
-cd ..\preview; python -m http.server 8090   # open http://localhost:8090/amar-portfolio/
+cd out; python -m http.server 8090   # open http://localhost:8090/
 ```
 
 ---
@@ -71,17 +72,14 @@ public/
   images/og.jpg          ← social share image
   images/my-profile.jpg  ← original 3024² photo (source of the crop; not loaded by the page)
   images/logo.png, favicon.ico
-next.config.js           ← output export, basePath, trailingSlash, images.unoptimized
-.github/workflows/nextjs.yml ← build + deploy to Pages on push to main
+next.config.js           ← output export, basePath "" , trailingSlash, images.unoptimized
+.github/workflows/deploy.yml ← CI (lint+build on push/PR) + deploy to the VM on push to main
 ```
 
 ### Deploy config gotchas
-- `basePath` is `/amar-portfolio` **only when NODE_ENV=production**. It's exposed as
-  `process.env.NEXT_PUBLIC_BASE_PATH` — use it for any raw asset URL (see `links.resume`
-  in profile.js). Static imports (`import x from "../public/..."`) get the basePath automatically.
-- The workflow's `actions/configure-pages` step no longer uses `static_site_generator: next`
-  (it used to inject config and conflicted with having two config files). Keep it that way;
-  all export settings live in `next.config.js`.
+- `basePath` is `""` (site lives at the domain root). It's still exposed as
+  `process.env.NEXT_PUBLIC_BASE_PATH`; keep using it for raw asset URLs (see `links.resume`)
+  so a future sub-path move only needs next.config.js changed.
 - There must be only ONE next config file. `next.config.mjs` was deleted on purpose.
 
 ---
@@ -143,9 +141,8 @@ Exports: `profile`, `stats`, `about`, `experience`, `projects`, `stack`, `offlin
 
 ## 6. Open items — need Amar's answer before changing
 
-1. **95% latency claim.** CV says "20s → under 5s — a 95% gain"; 20→5 is 75%.
-   LinkedIn and the site say 95%. Decide the true number, then fix `stats[1]`,
-   `experience[0].points[1]`, the CV and LinkedIn together.
+1. **Latency claim — decided: 75%** (20s → under 5s). Site fixed. The CV and LinkedIn
+   still say 95%; Amar updates those himself.
 2. **2018 internship:** LinkedIn says *Intel Corporation, Jun–Aug 2018*; CV says
    *DSU Innovation Lab, Jul–Aug 2018*. Site uses Intel.
 3. **SSO:** CV says Okta; LinkedIn says Entra ID. Site uses Entra ID.
@@ -154,7 +151,7 @@ Exports: `profile`, `stats`, `about`, `experience`, `projects`, `stack`, `offlin
 5. **Tredence titles:** LinkedIn splits Senior SDE (Mar 2022–Mar 2025) and Associate
    Manager (Apr 2025–now); CV merges them. Site follows LinkedIn.
 6. **CV hidden on purpose.** `links.resume = ""` and the PDF is not in the repo (phone number). To re-enable: add a redacted PDF to `public/` and set `resume` back to `${base}/Amar_Kumara_CV.pdf`.
-   it, or set `links.resume = ""`, if that shouldn't be public.
+   Note: the old CV (with phone number) is still in git history, commit `7c1817d`.
 7. **LinkedIn says FinCircle is ~27K lines;** the repo is ~69K. Update LinkedIn.
 8. **Security (not this repo):** `Desktop\Amar Learning\expenses\deploy_key*.txt` and
    `my-fullstack-app\kubeconfig*` are plaintext secrets. Make sure they were never
@@ -165,8 +162,6 @@ Exports: `profile`, `stats`, `about`, `experience`, `projects`, `stack`, `offlin
   architecture diagram — FinCircle's TECHNICAL_OVERVIEW has the material.
 - Screenshots or short screen recordings on the FinCircle and PR-reviewer cards.
 - A "Writing / Notes" section if he starts building in public.
-- Custom domain (e.g. portfolio.buildwithamar.com) via a `CNAME` file in `public/` —
-  if added, set `basePath` to `""` in next.config.js.
 
 ## 8. Conventions for future edits
 - Content change → edit `app/data/profile.js` only.
@@ -174,10 +169,32 @@ Exports: `profile`, `stats`, `about`, `experience`, `projects`, `stack`, `offlin
 - Check mobile (390px) as well as desktop — the hero portrait moves above the text below 960px.
 - Don't invent facts, titles or numbers about Amar; if unsure, ask.
 
-## 9. Custom domain (prepared 2026-12-09, NOT yet live)
-- `public/CNAME` = `buildwithamar.com`; `basePath` is now `""` (the github.io/amar-portfolio URL will break once this is pushed).
-- Root domain previously served the PR Review Agent from the Oracle VM (68.233.97.202). It must move to
-  `review.buildwithamar.com` (VM Nginx `server_name`, GitHub webhook URL, DNS A record) BEFORE root DNS is switched.
-- Then: root DNS -> GitHub Pages (A 185.199.108.153 / .109.153 / .110.153 / .111.153, `www` CNAME -> 4m4r199707.github.io),
-  set custom domain + Enforce HTTPS in repo Settings -> Pages.
-- The "AI Security Code Reviewer" card links to `https://review.buildwithamar.com`.
+## 9. Hosting and deploy (since 2026-12-09)
+
+**Where it runs:** Oracle VM `68.233.97.202` (Ubuntu, Nginx). DNS at Namecheap:
+`@`, `www`, `expenses`, `review` are all A records → that VM.
+
+| Host | What | Nginx file | Cert |
+|---|---|---|---|
+| buildwithamar.com | this portfolio (static) | `sites-enabled/buildwithamar.com` | `live/buildwithamar.com` |
+| www. / http:// | 301 → https://buildwithamar.com | same file | same |
+| review.buildwithamar.com | PR Review Agent (proxy :3000, /api → :4000) | `sites-enabled/review.buildwithamar.com` | `live/review.buildwithamar.com` |
+| expenses.buildwithamar.com | FinCircle | `sites-enabled/expenses.buildwithamar.com` | own |
+
+Backups of the old root config: `/home/ubuntu/buildwithamar.com.nginx.bak-*`.
+
+**Pipeline** (`.github/workflows/deploy.yml`):
+- Every push and PR: `npm ci` → `npm run lint` → `npm run build`.
+- Push to `main` (or manual "Run workflow"): rsync `out/` to
+  `/var/www/portfolio/releases/<UTC timestamp>-<sha>/`, then atomically repoint
+  `/var/www/portfolio/current` (Nginx's root) at it, keep the last 5 releases, and
+  smoke-test that https://buildwithamar.com contains "Amar Kumara".
+- Runs as VM user `portfolio-deploy` (no sudo, owns only `/var/www/portfolio`).
+  Repo secrets: `DEPLOY_SSH_KEY`, `DEPLOY_KNOWN_HOSTS`; repo variables: `DEPLOY_HOST`, `DEPLOY_USER`.
+  The private key exists only in the GitHub secret; to rotate, generate a new pair, replace
+  `/home/portfolio-deploy/.ssh/authorized_keys` and the secret.
+- **Rollback:** re-run the workflow on an older commit, or on the VM
+  `sudo -u portfolio-deploy ln -sfn releases/<older> /var/www/portfolio/current` (no reload needed).
+
+GitHub Pages is disabled for this repo; don't re-add a `CNAME` file or the Pages workflow.
+The "AI Security Code Reviewer" card links to `https://review.buildwithamar.com`.

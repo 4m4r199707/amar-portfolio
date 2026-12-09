@@ -1,6 +1,6 @@
 /** @type {import('next').NextConfig} */
-// Static export for GitHub Pages. Served from the root of buildwithamar.com (custom domain, see public/CNAME).
-const basePath = ""; // served from the root of buildwithamar.com
+// Static export, served by Nginx from the root of buildwithamar.com (see .github/workflows/deploy.yml).
+const basePath = "";
 
 module.exports = {
   output: "export",
