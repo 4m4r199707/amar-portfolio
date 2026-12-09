@@ -1,6 +1,8 @@
 // Single source of truth for everything on the page.
 // Edit this file to update content — no need to touch components.
 
+const base = process.env.NEXT_PUBLIC_BASE_PATH || "";
+
 export const profile = {
   name: "Amar Kumara",
   short: "AK",
@@ -15,10 +17,10 @@ export const profile = {
   links: {
     github: "https://github.com/4m4r199707",
     site: "https://buildwithamar.com",
-    // TODO: fill these in — the buttons stay hidden while they are empty.
-    linkedin: "",
-    email: "",
-    resume: "",
+    linkedin: "https://www.linkedin.com/in/amar-kumara/",
+    email: "amarkumara9707@gmail.com",
+    // Set to "" to hide the Download CV button.
+    resume: `${base}/Amar_Kumara_CV.pdf`,
   },
 };
 
@@ -38,25 +40,37 @@ export const experience = [
   {
     period: "2022 — Now",
     company: "Tredence",
-    role: "Senior Software Engineer · Platform Lead",
+    role: "Senior Software Engineer / Associate Manager",
     points: [
       "Lead engineering on PEAQ, a delivery-excellence platform tracking ~400 active projects across the org.",
       "Cut API latency by 95% through PostgreSQL stored-procedure rewrites, indexing and EXPLAIN ANALYZE-driven tuning.",
       "Designed a scoped role-based access hierarchy (org → vertical → account → project → practice) enforced across the data layer.",
+      "Encrypted sensitive data with AES-256-CBC and built an in-memory secure search so encrypted records can be queried without exposing them to the database.",
+      "Made scheduled jobs safe across scaled-out instances with PostgreSQL advisory locks.",
       "Traced intermittent 503s on AKS to six root causes — autoscaler evictions, rogue CronJobs, probe and middleware ordering — and shipped the RCA and fixes.",
       "Architected the PEAQ Teams bot end to end: proactive health cards, role-aware routing and GPT-4o risk summaries on Azure Functions.",
-      "Previously led HealthEM.AI, an AI-driven healthcare platform for pharma clients, including its PII encryption review (AES-256, Key Vault).",
+      "Led full-stack development of HealthEM.AI, an AI-driven healthcare platform handling PII/PHI — secured with Key Vault and short-lived SAS tokens, monitored with Application Insights, and taken through POCs with Sanofi and Eli Lilly.",
     ],
     tags: ["Node.js", "React", "PostgreSQL", "Azure", "AKS", "GPT-4o"],
   },
   {
     period: "2019 — 2022",
     company: "Infosys",
-    role: "Engineer · Verizon account",
+    role: "Senior Systems Engineer · Verizon",
     points: [
-      "Built and maintained Angular applications for Verizon's settlements gateway in an enterprise delivery setup.",
+      "Built responsive UI screens in AngularJS and React for Verizon, a US telecom client.",
+      "Developed Java full-stack features on Spring Boot MVC, and built and supported JAX-WS services and JMS messaging for high-volume settlement gateways.",
     ],
-    tags: ["Angular", "JavaScript", "Enterprise"],
+    tags: ["AngularJS", "React", "Java", "Spring Boot", "JMS"],
+  },
+  {
+    period: "2018",
+    company: "DSU Innovation Lab",
+    role: "Research Intern",
+    points: [
+      "Built a heart-disease prediction model that combines several ML algorithms through a voting system to improve accuracy.",
+    ],
+    tags: ["Machine Learning", "Python"],
   },
   {
     period: "2015 — 2019",
@@ -123,8 +137,9 @@ export const projects = [
 export const stack = [
   { group: "AI", items: ["Claude API", "OpenAI", "RAG", "pgvector", "Multi-agent", "Embeddings"] },
   { group: "Backend", items: ["Node.js", "Express", "Python", "FastAPI", "PostgreSQL", "MySQL"] },
-  { group: "Frontend", items: ["React", "Next.js", "TypeScript", "Angular", "HTML", "CSS"] },
-  { group: "Cloud", items: ["Azure", "AKS", "Functions", "Key Vault", "Oracle Cloud", "GitHub Actions"] },
+  { group: "Frontend", items: ["React", "Redux", "Next.js", "TypeScript", "Angular", "HTML / CSS"] },
+  { group: "Security", items: ["AES-256-CBC", "RBAC", "JWT", "SSO", "OWASP", "CSRF"] },
+  { group: "Cloud", items: ["Azure", "AKS", "Functions", "Key Vault", "Docker", "Oracle Cloud", "GitHub Actions"] },
 ];
 
 export const offline = [

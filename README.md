@@ -6,8 +6,8 @@ Nothing-inspired design: monochrome, dot-matrix type (Doto), one red accent, and
 halftone portrait that boots up dot by dot.
 
 ## Edit content
-Everything on the page comes from `app/data/profile.js`. Fill in `links.linkedin`,
-`links.email` and `links.resume` there; their buttons stay hidden while empty.
+Everything on the page comes from `app/data/profile.js`. To update the CV, replace
+`public/Amar_Kumara_CV.pdf`.
 
 ## Run locally
 ```bash
