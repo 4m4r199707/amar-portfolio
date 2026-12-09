@@ -317,3 +317,4 @@ a { color: inherit; text-decoration: none; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .reveal, .hero-lines span { opacity: 1; transform: none; }
 }
+.tl-main h3 + .tags { margin-top: 18px; }

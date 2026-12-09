@@ -6,14 +6,14 @@ const base = process.env.NEXT_PUBLIC_BASE_PATH || "";
 export const profile = {
   name: "Amar Kumara",
   short: "AK",
-  role: "Senior Software Engineer · Platform Lead",
+  role: "Associate Manager · Platform Engineering",
   company: "Tredence",
   location: "Bengaluru, IN",
   timezone: "Asia/Kolkata",
-  status: "Building AI agents into enterprise platforms",
-  headline: ["Full-stack engineer.", "Platform lead.", "AI builder."],
+  status: "Building LLM agents into enterprise platforms",
+  headline: ["Platform lead.", "Full-stack engineer.", "AI builder."],
   intro:
-    "I build platforms that survive production, and lately, AI agents that make them smarter. Seven years across MERN, PostgreSQL and Azure, now pointed at RAG, multi-agent systems and LLMOps.",
+    "I build production platforms — and, increasingly, the AI layer on top of them. Seven years across Node.js, React, PostgreSQL and Azure, now shipping agents, RAG and LLM features that real teams use every week.",
   links: {
     github: "https://github.com/4m4r199707",
     site: "https://buildwithamar.com",
@@ -27,57 +27,81 @@ export const profile = {
 export const stats = [
   { value: "07+", label: "Years shipping full-stack" },
   { value: "95%", label: "API latency cut on PEAQ" },
-  { value: "400", label: "Live projects on the platform I lead" },
-  { value: "27.5K", label: "Lines of TypeScript, shipped solo" },
+  { value: "~400", label: "Active projects on the platform I lead" },
+  { value: "27K", label: "Lines of TypeScript, shipped solo" },
 ];
 
 export const about = [
-  "I lead the platform behind PEAQ, Tredence's project-delivery and health-tracking product. My days swing between PostgreSQL query plans, Kubernetes incidents, and designing AI features end to end.",
-  "Off the clock I build in public: a production finance app for households, an AI security reviewer for GitHub pull requests, and whatever the next itch is. I like systems that are boring to operate and interesting to build.",
+  "As Platform Lead at Tredence, I own engineering for PEAQ — the company's internal project-management and delivery-excellence platform. Architecture, backend, security, cloud infrastructure, and now its GenAI capabilities: end to end.",
+  "Outside work I ship AI products the same way: a GitHub PR review agent that runs Claude models in parallel, and a multi-tenant finance platform that's live in production. My focus now is AI agents, RAG, evaluation and guardrails — on top of platforms that are secure, observable and actually used.",
 ];
 
 export const experience = [
   {
-    period: "2022 — Now",
+    period: "Apr 2025 — Now",
     company: "Tredence",
-    role: "Senior Software Engineer / Associate Manager",
+    role: "Associate Manager · Platform Engineering",
     points: [
-      "Lead engineering on PEAQ, a delivery-excellence platform tracking ~400 active projects across the org.",
-      "Cut API latency by 95% through PostgreSQL stored-procedure rewrites, indexing and EXPLAIN ANALYZE-driven tuning.",
-      "Designed a scoped role-based access hierarchy (org → vertical → account → project → practice) enforced across the data layer.",
-      "Encrypted sensitive data with AES-256-CBC and built an in-memory secure search so encrypted records can be queried without exposing them to the database.",
-      "Made scheduled jobs safe across scaled-out instances with PostgreSQL advisory locks.",
-      "Traced intermittent 503s on AKS to six root causes — autoscaler evictions, rogue CronJobs, probe and middleware ordering — and shipped the RCA and fixes.",
-      "Architected the PEAQ Teams bot end to end: proactive health cards, role-aware routing and GPT-4o risk summaries on Azure Functions.",
-      "Led full-stack development of HealthEM.AI, an AI-driven healthcare platform handling PII/PHI — secured with Key Vault and short-lived SAS tokens, monitored with Application Insights, and taken through POCs with Sanofi and Eli Lilly.",
+      "Platform lead for PEAQ (~400 active projects): own architecture, Node.js/Express services, PostgreSQL, the React front end and Azure infrastructure (AKS, Functions, Key Vault).",
+      "Cut API latency by 95% through stored-procedure and query optimisation — indexing, function caching and EXPLAIN ANALYZE-driven tuning.",
+      "Architected and built the PEAQ Microsoft Teams bot as sole engineer: proactive Monday/Friday health check-ins, role-aware routing for project leads and account heads, and GPT-4o risk and action-item generation — on Azure Functions inside a locked-down VNet.",
+      "Designed hierarchical RBAC across org, vertical, account, project and practice scopes.",
+      "Led the RCA and fix for intermittent 503s on AKS — autoscaler evictions, rogue CronJobs, probe and middleware ordering, secret-sync timing — and hardened scheduled jobs with PostgreSQL advisory locks.",
+      "Building AI-driven accelerator recommendations from project scope data.",
     ],
-    tags: ["Node.js", "React", "PostgreSQL", "Azure", "AKS", "GPT-4o"],
+    tags: ["Node.js", "React", "PostgreSQL", "Azure", "AKS", "GPT-4o", "Entra ID"],
   },
   {
-    period: "2019 — 2022",
+    period: "Mar 2022 — Mar 2025",
+    company: "Tredence",
+    role: "Senior Software Development Engineer · HealthEM.AI",
+    points: [
+      "Full-stack engineer on HealthEM.AI, Tredence's healthcare-AI care-management platform handling PII/PHI at scale.",
+      "Built features end to end across React, Node.js and PostgreSQL; encrypted sensitive data with AES-256-CBC and built an in-memory secure search over encrypted records.",
+      "Secured Azure Blob access with short-lived SAS tokens and Key Vault; added Application Insights telemetry for server and client monitoring.",
+      "Ran POCs with global pharma clients including Sanofi and Eli Lilly. Promoted to Associate Manager in April 2025.",
+    ],
+    tags: ["React", "Node.js", "PostgreSQL", "Azure", "Key Vault", "App Insights"],
+  },
+  {
+    period: "Nov 2019 — Mar 2022",
     company: "Infosys",
-    role: "Senior Systems Engineer · Verizon",
+    role: "System Engineer → Senior System Engineer · Verizon",
     points: [
-      "Built responsive UI screens in AngularJS and React for Verizon, a US telecom client.",
-      "Developed Java full-stack features on Spring Boot MVC, and built and supported JAX-WS services and JMS messaging for high-volume settlement gateways.",
+      "Built and maintained the Angular application for Verizon's settlements gateway, plus React UI screens.",
+      "Java full-stack work on Spring Boot MVC; built and supported JAX-WS services and JMS messaging for high-volume settlements.",
     ],
-    tags: ["AngularJS", "React", "Java", "Spring Boot", "JMS"],
+    tags: ["Angular", "React", "Java", "Spring Boot", "JMS"],
   },
   {
-    period: "2018",
-    company: "DSU Innovation Lab",
-    role: "Research Intern",
+    period: "Jul — Aug 2019",
+    company: "Contriver",
+    role: "Course Instructor · Freelance",
+    points: ["Taught web development to engineering students."],
+    tags: [],
+  },
+  {
+    period: "Jun — Aug 2018",
+    company: "Intel",
+    role: "Machine Learning Intern",
     points: [
-      "Built a heart-disease prediction model that combines several ML algorithms through a voting system to improve accuracy.",
+      "Built heart-disease classification models with scikit-learn — decision trees, SVM and neural networks — and combined them to predict on real-time data.",
     ],
-    tags: ["Machine Learning", "Python"],
+    tags: ["Python", "scikit-learn"],
+  },
+  {
+    period: "Jan — Feb 2018",
+    company: "CSSI Global",
+    role: "Web Developer Intern",
+    points: [],
+    tags: [],
   },
   {
     period: "2015 — 2019",
     company: "DSATM, Bengaluru",
     role: "B.E. Information Science & Engineering",
     points: [],
-    tags: [],
+    tags: ["Azure Fundamentals (AZ-900)", "Infosys Certified Agile Developer", "Advanced JavaScript"],
   },
 ];
 
@@ -85,21 +109,21 @@ export const projects = [
   {
     id: "01",
     name: "FinCircle",
-    kind: "Personal finance platform",
+    kind: "AI-powered personal finance platform",
     status: "LIVE",
     summary:
-      "Multi-tenant money app for households: expenses, budgets, net worth, investments and trips shared inside \"circles\", with a Telegram bot and Claude-powered insights. Offline-first via an IndexedDB queue.",
-    stack: ["TypeScript", "React", "Express", "PostgreSQL", "Oracle Cloud", "Claude"],
+      "A multi-tenant money platform for households, built solo. Expenses, income, budgets, investments, net worth and trips, shared inside \"circles\" — with LLM insights, free-text auto-categorisation and a Telegram bot for quick entry. Offline-first: an IndexedDB queue with client-generated UUIDs makes every sync idempotent.",
+    stack: ["TypeScript", "React", "Node.js", "Express", "PostgreSQL", "Oracle Cloud", "LLMs", "Telegram"],
     href: "https://expenses.buildwithamar.com",
   },
   {
     id: "02",
     name: "AI Security Code Reviewer",
-    kind: "GitHub PR agent",
+    kind: "Multi-model GitHub PR agent",
     status: "LIVE",
     summary:
-      "Reviews pull requests for vulnerabilities by running Claude Sonnet and Haiku in parallel, then merging their findings by vulnerability type and line proximity. CI/CD to an HTTPS Oracle Cloud VM.",
-    stack: ["Python", "FastAPI", "asyncio", "Claude", "GitHub Actions"],
+      "Listens for GitHub pull requests, fetches the diff, and runs Claude Sonnet and Haiku in parallel. A synthesis layer matches findings by vulnerability type and line proximity, splits them into high-confidence and needs-review, and posts the verdict back to the PR. Started as a three-agent Node/React system; rebuilt in Python.",
+    stack: ["Python", "FastAPI", "asyncio", "Claude", "GitHub API", "Nginx", "GitHub Actions"],
     href: "https://buildwithamar.com",
   },
   {
@@ -108,18 +132,18 @@ export const projects = [
     kind: "Enterprise AI assistant",
     status: "PROD",
     summary:
-      "Twice-weekly proactive health cards to project leads, role-aware routing, and GPT-4o risk and action summaries — running in a VNet-integrated Azure Function behind a locked-down cluster.",
-    stack: ["Teams SDK", "Azure Functions", "Node.js", "GPT-4o", "PostgreSQL"],
+      "Pings project leads every Monday and Friday with a pre-filled health card, routes each user by role, and turns project data into GPT-4o risks and action items — all from an Azure Function wired into a firewalled cluster.",
+    stack: ["Teams SDK", "Azure Functions", "VNet", "Node.js", "GPT-4o", "PostgreSQL"],
     href: "",
   },
   {
     id: "04",
-    name: "Predictive Risk POC",
-    kind: "RAG experiment",
+    name: "Predictive Risk Engine",
+    kind: "RAG proof of concept",
     status: "POC",
     summary:
-      "Flags at-risk projects early by embedding project history into pgvector and reasoning over similar past cases with a small, cheap model.",
-    stack: ["pgvector", "text-embedding-3-small", "gpt-4o-mini"],
+      "Embeds a new project's description, finds the most similar past projects in pgvector, and has an LLM predict delivery risks grounded in what went wrong before. Deliberately framework-free so every step is explainable.",
+    stack: ["Python", "pgvector", "text-embedding-3-small", "gpt-4o-mini", "Docker"],
     href: "",
   },
   {
@@ -135,11 +159,11 @@ export const projects = [
 ];
 
 export const stack = [
-  { group: "AI", items: ["Claude API", "OpenAI", "RAG", "pgvector", "Multi-agent", "Embeddings"] },
-  { group: "Backend", items: ["Node.js", "Express", "Python", "FastAPI", "PostgreSQL", "MySQL"] },
-  { group: "Frontend", items: ["React", "Redux", "Next.js", "TypeScript", "Angular", "HTML / CSS"] },
-  { group: "Security", items: ["AES-256-CBC", "RBAC", "JWT", "SSO", "OWASP", "CSRF"] },
-  { group: "Cloud", items: ["Azure", "AKS", "Functions", "Key Vault", "Docker", "Oracle Cloud", "GitHub Actions"] },
+  { group: "AI", items: ["Claude API", "OpenAI API", "AI agents", "RAG", "pgvector", "Embeddings"] },
+  { group: "Backend", items: ["Node.js", "Express", "TypeScript", "Python", "FastAPI", "PostgreSQL"] },
+  { group: "Frontend", items: ["React", "Redux", "Next.js", "Angular", "HTML / CSS"] },
+  { group: "Security", items: ["Entra ID SSO", "RBAC", "JWT", "AES-256-CBC", "Key Vault", "OWASP"] },
+  { group: "Cloud", items: ["Azure", "AKS", "Functions", "Docker", "Nginx", "Oracle Cloud", "GitHub Actions"] },
 ];
 
 export const offline = [
