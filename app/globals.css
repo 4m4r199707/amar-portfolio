@@ -222,6 +222,60 @@ a { color: inherit; text-decoration: none; }
 .logo-word { font-family: var(--dot); font-weight: 900; font-size: 24px; line-height: 1; color: #fff; white-space: nowrap; }
 .tl-logo { margin-top: 14px; opacity: .45; }
 
+/* ───────── Motion & effects ───────── */
+
+/* Scroll progress — red hairline across the top */
+.scroll-progress {
+  position: fixed; top: 0; left: 0; right: 0; height: 2px; z-index: 100;
+  background: var(--red); transform: scaleX(0); transform-origin: 0 50%;
+  box-shadow: 0 0 10px rgba(255,42,31,.6); pointer-events: none;
+}
+
+/* Cursor glyph-light: cards reveal a dot matrix (plus a faint red glow) around the pointer.
+   --mx/--my are set by components/Effects.jsx. */
+.widget, .stack-col, .off-card, .logo-strip, .ride-card { position: relative; isolation: isolate; }
+.widget::after, .stack-col::after, .off-card::after, .logo-strip::after, .ride-card::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none;
+  opacity: 0; transition: opacity .4s;
+  background:
+    radial-gradient(rgba(255,255,255,.2) 1px, transparent 1.4px) 0 0 / 12px 12px,
+    radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), rgba(255,42,31,.10), transparent 70%);
+  -webkit-mask-image: radial-gradient(200px circle at var(--mx, 50%) var(--my, 50%), #000, transparent 75%);
+  mask-image: radial-gradient(200px circle at var(--mx, 50%) var(--my, 50%), #000, transparent 75%);
+}
+.widget:first-child::after { background: radial-gradient(rgba(0,0,0,.18) 1px, transparent 1.3px) 0 0 / 12px 12px; }
+.widget:hover::after, .stack-col:hover::after, .off-card:hover::after,
+.logo-strip:hover::after, .ride-card:hover::after { opacity: 1; }
+.widget, .stack-col, .off-card { transition: border-color .3s, transform .35s var(--ease); }
+.widget:hover, .stack-col:hover, .off-card:hover { border-color: #444; transform: translateY(-3px); }
+
+/* Tech logo marquee */
+.tm {
+  display: grid; gap: 14px; margin-bottom: 28px; overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+.tm-row { overflow: hidden; }
+.tm-track { display: flex; width: max-content; animation: tm-scroll 46s linear infinite; }
+.tm-rev .tm-track { animation-direction: reverse; animation-duration: 54s; }
+.tm:hover .tm-track { animation-play-state: paused; }
+.tm-set { display: flex; gap: 12px; padding-right: 12px; }
+.tm-item {
+  display: inline-flex; align-items: center; gap: 12px; white-space: nowrap;
+  padding: 14px 22px; border-radius: 999px; border: 1px solid var(--line); background: var(--card);
+  font-family: var(--mono); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: #c4c4c4;
+  transition: border-color .3s, color .3s, background .3s;
+}
+.tm-item img { width: 22px; height: 22px; opacity: .85; transition: opacity .3s, transform .4s var(--ease); }
+.tm-item:hover { border-color: var(--red); color: var(--fg); background: #160807; }
+.tm-item:hover img { opacity: 1; transform: scale(1.15) rotate(-6deg); }
+.tm-glyph { color: var(--red); font-size: 16px; line-height: 1; }
+@keyframes tm-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+.stack-col li { display: flex; align-items: center; gap: 10px; }
+.stack-icon { width: 15px; height: 15px; opacity: .55; flex: none; transition: opacity .3s; }
+.stack-col li:hover .stack-icon { opacity: 1; }
+
 /* Ride invite */
 .ride { display: grid; grid-template-columns: 1fr 1.25fr; gap: 40px; align-items: start; }
 .ride-intro p { color: #c4c4c4; line-height: 1.7; margin-top: 22px; max-width: 46ch; }
@@ -267,6 +321,17 @@ a { color: inherit; text-decoration: none; }
   content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .4s;
   background-image: radial-gradient(rgba(255,255,255,.12) 1px, transparent 1.3px); background-size: 14px 14px;
   mask-image: linear-gradient(135deg, transparent 40%, #000);
+}
+/* With a mouse, the dot matrix lights up around the cursor instead (Effects.jsx sets --mx/--my). */
+@media (hover: hover) and (pointer: fine) {
+  .project::before {
+    background-image:
+      radial-gradient(rgba(255,255,255,.24) 1px, transparent 1.4px),
+      radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%), rgba(255,42,31,.12), transparent 70%);
+    background-size: 14px 14px, auto;
+    -webkit-mask-image: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), #000, transparent 75%);
+    mask-image: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), #000, transparent 75%);
+  }
 }
 .project.is-link:hover { border-color: #555; transform: translateY(-4px); }
 .project:hover::before { opacity: 1; }
@@ -328,6 +393,9 @@ a { color: inherit; text-decoration: none; }
   .tl-logo { margin-top: 0; }
 }
 @media (max-width: 720px) {
+  .tm-item { padding: 10px 16px; font-size: 11px; gap: 9px; }
+  .tm-item img { width: 17px; height: 17px; }
+  .tm { gap: 10px; }
   .ride { grid-template-columns: 1fr; gap: 28px; }
   .ride-form { grid-template-columns: 1fr; }
   .ride-card { padding: 22px; }
@@ -359,5 +427,9 @@ a { color: inherit; text-decoration: none; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .reveal, .hero-lines span { opacity: 1; transform: none; }
+  .tm { -webkit-mask-image: none; mask-image: none; }
+  .tm-track, .tm-set { width: auto; flex-wrap: wrap; }
+  .tm-set[aria-hidden] { display: none; }
+  .scroll-progress { display: none; }
 }
 .tl-main h3 + .tags { margin-top: 18px; }

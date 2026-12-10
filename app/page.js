@@ -2,6 +2,10 @@ import Nav from "./components/Nav";
 import DotPortrait from "./components/DotPortrait";
 import Reveal from "./components/Reveal";
 import RideForm from "./components/RideForm";
+import TechMarquee from "./components/TechMarquee";
+import CountUp from "./components/CountUp";
+import Scramble from "./components/Scramble";
+import Effects from "./components/Effects";
 import portrait from "../public/images/amar-portrait.jpg";
 import {
   profile,
@@ -11,12 +15,15 @@ import {
   projects,
   stack,
   offline,
+  features,
+  techIcons,
+  techIconSrc,
 } from "./data/profile";
 
 function Label({ n, children }) {
   return (
     <p className="label">
-      <span className="label-n">[{n}]</span> {children}
+      <span className="label-n">[{n}]</span> <Scramble text={children} />
     </p>
   );
 }
@@ -40,6 +47,7 @@ export default function Home() {
   return (
     <>
       <div className="grid-bg" aria-hidden="true" />
+      <Effects />
       <Nav />
 
       <main id="top">
@@ -118,7 +126,7 @@ export default function Home() {
         <section className="wrap stats">
           {stats.map((s, i) => (
             <Reveal key={s.label} delay={i * 80} className="widget">
-              <span className="widget-value">{s.value}</span>
+              <span className="widget-value"><CountUp value={s.value} /></span>
               <span className="widget-label">{s.label}</span>
               <span className="widget-dots" aria-hidden="true" />
             </Reveal>
@@ -239,13 +247,20 @@ export default function Home() {
         {/* ───────── STACK ───────── */}
         <section className="wrap section">
           <Label n="04">Toolkit</Label>
+          <TechMarquee />
           <div className="stack">
             {stack.map((g, i) => (
               <Reveal key={g.group} delay={i * 80} className="stack-col">
                 <h4>{g.group}</h4>
                 <ul>
                   {g.items.map((it) => (
-                    <li key={it}>{it}</li>
+                    <li key={it}>
+                      {techIcons[it] && (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img className="stack-icon" src={techIconSrc(techIcons[it])} alt="" width="15" height="15" loading="lazy" />
+                      )}
+                      {it}
+                    </li>
                   ))}
                 </ul>
               </Reveal>
@@ -267,7 +282,8 @@ export default function Home() {
           </div>
         </section>
 
-        {/* ───────── RIDE ───────── */}
+        {/* ───────── RIDE (behind features.ride) ───────── */}
+        {features.ride && (
         <section id="ride" className="wrap section">
           <Label n="06">Ride with me</Label>
           <div className="ride">
@@ -285,10 +301,11 @@ export default function Home() {
             </Reveal>
           </div>
         </section>
+        )}
 
         {/* ───────── CONTACT ───────── */}
         <section id="contact" className="wrap section contact">
-          <Label n="07">Contact</Label>
+          <Label n={features.ride ? "07" : "06"}>Contact</Label>
           <Reveal as="h2" className="contact-title">
             Let&apos;s build something
             <br />

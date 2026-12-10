@@ -66,12 +66,19 @@ app/
     Nav.jsx              ← pill nav, live Bengaluru clock (IST), mobile menu
     DotPortrait.jsx      ← canvas halftone portrait, boots dot-by-dot; hover/tap shows real photo
     Reveal.jsx           ← fade-up on scroll (IntersectionObserver)
+    Effects.jsx          ← red scroll-progress bar + sets --mx/--my for cursor glyph-light on cards
+    CountUp.jsx          ← stat numbers count up on first view
+    Scramble.jsx         ← section labels decode from ASCII glyphs on first view
+    TechMarquee.jsx      ← two-row tech-logo marquee in Toolkit (pure CSS)
+    RideForm.jsx         ← ride-invite form (hidden while features.ride is false)
 public/
   (CV removed from public/ — it contained a phone number; resume link is "")
   images/amar-portrait.jpg  ← 1000×1000 crop used by DotPortrait
   images/og.jpg          ← social share image
   images/my-profile.jpg  ← original 3024² photo (source of the crop; not loaded by the page)
   images/logo.png, favicon.ico
+  images/logos/          ← company/college logos (see section 5)
+  images/tech/           ← white tech icons from Simple Icons (CC0), via cdn.simpleicons.org/<slug>/white
 next.config.js           ← output export, basePath "" , trailingSlash, images.unoptimized
 .github/workflows/deploy.yml ← CI (lint+build on push/PR) + deploy to the VM on push to main
 ```
@@ -100,7 +107,11 @@ Keep any new section consistent with these rules:
 - **Chips/tags:** `.tags > span` (mono, 11px, pill).
 - **Live dot:** `<span className="dot-live" />` (blinking red).
 - **Glyph lights:** `.glyph.g1–g4` bars around the portrait frame pulse in sequence.
-- Motion respects `prefers-reduced-motion` (global rule at the bottom of globals.css).
+- Motion respects `prefers-reduced-motion` (global rule at the bottom of globals.css): no
+  counters/scramble (JS checks it), marquee becomes a static wrapped list, no progress bar.
+- Motion vocabulary (keep new effects in this family): dot-matrix lighting up around the
+  cursor on cards, ASCII decode on labels, count-up on numbers, marquees, red hairline progress.
+  CSS + IntersectionObserver + one rAF only; no animation libraries.
 - Breakpoints: 960px (hero stacks, 2-col stats), 720px (mobile nav, 1-col projects), 420px.
 - Projects grid: first card spans 2 columns; the last card auto-spans 2 if it would be alone.
 
@@ -113,7 +124,9 @@ render as red dots. The source image must be a square crop centred on the person
 
 ## 5. Content model (`app/data/profile.js`)
 
-Exports: `profile`, `stats`, `about`, `experience`, `projects`, `stack`, `offline`.
+Exports: `features`, `profile`, `stats`, `about`, `experience`, `projects`, `stack`, `offline`,
+`techIcons` (Toolkit item → icon slug), `techMarquee` (two rows; `icon: null` → ✦ + text,
+used for OpenAI/Azure/Oracle which Simple Icons doesn't carry), `techIconSrc(slug)`.
 
 - `profile.links` — github, site, linkedin, email, resume. Any empty string hides its button.
 - `projects[].href` — empty string → card is not a link and shows no "Visit".
@@ -206,7 +219,7 @@ The "AI Security Code Reviewer" card links to `https://review.buildwithamar.com`
 
 ## 10. In progress — paused 2026-12-09 (resume here)
 
-**Ride-invite form → Telegram** (commit `9214764`, NOT pushed on purpose):
+**Ride-invite form → Telegram** (code is pushed but HIDDEN: `features.ride = false` in profile.js):
 - Done: `app/components/RideForm.jsx`, "[06] Ride with me" section + nav link; endpoint
   `server/ride-notify/server.mjs` running on the VM as docker container `portfolio-ride`
   (node:20-alpine, user 1000, read-only, 127.0.0.1:4100, code at `/opt/portfolio-ride`,
@@ -216,7 +229,8 @@ The "AI Security Code Reviewer" card links to `https://review.buildwithamar.com`
   (PowerShell one-liner was given; token must never be pasted in chat or committed),
   then press Start on the bot.
 - Then: read chat id via the bot's getUpdates ON THE VM (don't print the token), write
-  `/etc/portfolio-ride/chat_id` (owner 1000:1000, mode 600), send a test, push `main` to deploy.
+  `/etc/portfolio-ride/chat_id` (owner 1000:1000, mode 600), send a test, then set
+  `features.ride = true` and push `main` to deploy.
 - Updating server code is manual (not in CI): copy server.mjs to `/opt/portfolio-ride/`, then
   `sudo docker restart portfolio-ride`.
 

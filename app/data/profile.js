@@ -3,6 +3,12 @@
 
 const base = process.env.NEXT_PUBLIC_BASE_PATH || "";
 
+// Feature switches. Turn `ride` on only once /api/ride/health reports configured:true
+// (Telegram bot token + chat id saved on the VM) — see CLAUDE.md section 10.
+export const features = {
+  ride: false,
+};
+
 export const profile = {
   name: "Amar Kumara",
   short: "AK",
@@ -188,3 +194,59 @@ export const offline = [
   { k: "SHOOT", v: "DJI Action 5 Pro · Pocket 3", d: "Travel films and photos from the road." },
   { k: "ROAM", v: "Mountains & islands", d: "Most recently a week across Sri Lanka." },
 ];
+
+// Tech logos (white SVGs from Simple Icons, CC0) in public/images/tech/<slug>.svg.
+// `icon: null` → shown as a dot-matrix wordmark (OpenAI, Azure and Oracle aren't in Simple Icons).
+export const techIcons = {
+  "Claude API": "claude",
+  "Gemini API": "googlegemini",
+  "Node.js": "nodedotjs",
+  Express: "express",
+  TypeScript: "typescript",
+  Python: "python",
+  FastAPI: "fastapi",
+  PostgreSQL: "postgresql",
+  React: "react",
+  Redux: "redux",
+  "Next.js": "nextdotjs",
+  Angular: "angular",
+  "HTML / CSS": "html5",
+  JWT: "jsonwebtokens",
+  OWASP: "owasp",
+  Docker: "docker",
+  Kubernetes: "kubernetes",
+  Nginx: "nginx",
+  "GitHub Actions": "githubactions",
+};
+
+export const techMarquee = [
+  [
+    { name: "Claude", icon: "claude" },
+    { name: "OpenAI", icon: null },
+    { name: "Gemini", icon: "googlegemini" },
+    { name: "Node.js", icon: "nodedotjs" },
+    { name: "Express", icon: "express" },
+    { name: "TypeScript", icon: "typescript" },
+    { name: "Python", icon: "python" },
+    { name: "FastAPI", icon: "fastapi" },
+    { name: "PostgreSQL", icon: "postgresql" },
+    { name: "React", icon: "react" },
+  ],
+  [
+    { name: "Redux", icon: "redux" },
+    { name: "Next.js", icon: "nextdotjs" },
+    { name: "Angular", icon: "angular" },
+    { name: "HTML5", icon: "html5" },
+    { name: "CSS", icon: "css" },
+    { name: "JWT", icon: "jsonwebtokens" },
+    { name: "OWASP", icon: "owasp" },
+    { name: "Azure", icon: null },
+    { name: "Docker", icon: "docker" },
+    { name: "Kubernetes", icon: "kubernetes" },
+    { name: "Nginx", icon: "nginx" },
+    { name: "Oracle Cloud", icon: null },
+    { name: "GitHub Actions", icon: "githubactions" },
+  ],
+];
+
+export const techIconSrc = (slug) => `${base}/images/tech/${slug}.svg`;

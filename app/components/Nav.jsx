@@ -1,12 +1,12 @@
 "use client";
 import { useEffect, useState } from "react";
-import { profile } from "../data/profile";
+import { profile, features } from "../data/profile";
 
 const links = [
   { href: "#about", label: "About" },
   { href: "#work", label: "Work" },
   { href: "#projects", label: "Projects" },
-  { href: "#ride", label: "Ride" },
+  ...(features.ride ? [{ href: "#ride", label: "Ride" }] : []),
   { href: "#contact", label: "Contact" },
 ];
 
