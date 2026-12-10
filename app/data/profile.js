@@ -131,12 +131,12 @@ export const projects = [
   },
   {
     id: "02",
-    name: "AI Security Code Reviewer",
-    kind: "Multi-model GitHub PR agent",
+    name: "AI Code Reviewer",
+    kind: "Multi-agent PR reviewer",
     status: "LIVE",
     summary:
-      "Listens for GitHub pull requests, fetches the diff, and runs Claude Sonnet and Haiku in parallel. A synthesis layer matches findings by vulnerability type and line proximity, splits them into high-confidence and needs-review, and posts the verdict back to the PR. Version one was three Claude agents on Node and React (security and code-quality reviewers in parallel, then an explainer); version two is this leaner Python rebuild.",
-    stack: ["Python", "FastAPI", "asyncio", "Claude", "GitHub API", "Docker", "Nginx", "GitHub Actions"],
+      "Live now: paste a function or a git diff and three Claude agents review it in parallel — security, code quality and a plain-English explanation — on Node, Express and React. In progress: a leaner Python rebuild that listens for GitHub pull requests, runs Claude Sonnet and Haiku side by side, matches findings by vulnerability type and line proximity, splits them into high-confidence and needs-review, and posts the verdict back to the PR.",
+    stack: ["Node.js", "Express", "React", "Claude", "Python", "FastAPI", "Docker", "Nginx"],
     href: "https://review.buildwithamar.com",
   },
   {
@@ -250,3 +250,26 @@ export const techMarquee = [
 ];
 
 export const techIconSrc = (slug) => `${base}/images/tech/${slug}.svg`;
+
+// Production apps shown in "[00] Live now" — each card pings its URL from the visitor's
+// browser and shows real response time. Only list things that are actually deployed.
+export const liveApps = [
+  {
+    name: "FinCircle",
+    url: "https://expenses.buildwithamar.com",
+    what: "AI-powered household finance platform",
+    detail:
+      "Shared money for a household circle: budgets, net worth, investments with live prices, trip planning, a Claude-powered assistant and a Telegram bot.",
+    access: "Private — sign-in required",
+    stack: ["React 19", "Express", "PostgreSQL 16", "Claude", "Telegram"],
+  },
+  {
+    name: "AI Code Reviewer",
+    url: "https://review.buildwithamar.com",
+    what: "Multi-agent code review",
+    detail:
+      "Paste a function or a git diff; three Claude agents review it in parallel for security, code quality and a plain-English explanation.",
+    access: "Open — try it",
+    stack: ["Node.js", "Express", "React", "Claude"],
+  },
+];

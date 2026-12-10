@@ -6,6 +6,7 @@ import TechMarquee from "./components/TechMarquee";
 import CountUp from "./components/CountUp";
 import Scramble from "./components/Scramble";
 import Effects from "./components/Effects";
+import LiveApps from "./components/LiveApps";
 import portrait from "../public/images/amar-portrait.jpg";
 import {
   profile,
@@ -131,6 +132,23 @@ export default function Home() {
               <span className="widget-dots" aria-hidden="true" />
             </Reveal>
           ))}
+        </section>
+
+        {/* ───────── LIVE NOW (proof of work) ───────── */}
+        <section id="live" className="wrap section live">
+          <Label n="00">Live now</Label>
+          <div className="live-head">
+            <Reveal as="h2" className="section-title">
+              Not screenshots<i className="pixel" /> <em>Running</em> software<i className="pixel" />
+            </Reveal>
+            <Reveal as="p" className="live-sub" delay={100}>
+              Production apps I built and run on my own server — Oracle Cloud VM, Docker, Nginx, HTTPS.
+              Each card pings the app from your browser right now.
+            </Reveal>
+          </div>
+          <Reveal delay={150}>
+            <LiveApps />
+          </Reveal>
         </section>
 
         {/* ───────── ABOUT ───────── */}

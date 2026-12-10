@@ -6,7 +6,7 @@ import { useEffect, useRef } from "react";
 //  2. Cursor "glyph light": for any card matching SPOT, sets --mx/--my to the pointer
 //     position so CSS can light up the card's dot matrix around the cursor.
 // One passive listener each; no work at all on touch-only devices for the spotlight.
-const SPOT = ".project, .widget, .stack-col, .off-card, .logo-strip, .ride-card";
+const SPOT = ".project, .widget, .stack-col, .off-card, .logo-strip, .ride-card, .la-card";
 
 export default function Effects() {
   const bar = useRef(null);

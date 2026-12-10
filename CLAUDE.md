@@ -70,6 +70,7 @@ app/
     CountUp.jsx          ← stat numbers count up on first view
     Scramble.jsx         ← section labels decode from ASCII glyphs on first view
     TechMarquee.jsx      ← two-row tech-logo marquee in Toolkit (pure CSS)
+    LiveApps.jsx         ← "[00] Live now" cards; pings each app from the visitor's browser
     RideForm.jsx         ← ride-invite form (hidden while features.ride is false)
 public/
   (CV removed from public/ — it contained a phone number; resume link is "")
@@ -125,6 +126,8 @@ render as red dots. The source image must be a square crop centred on the person
 ## 5. Content model (`app/data/profile.js`)
 
 Exports: `features`, `profile`, `stats`, `about`, `experience`, `projects`, `stack`, `offline`,
+`liveApps` (production apps for "[00] Live now" — ONLY list things actually deployed and
+reachable; each card shows real ping status, so a dead app shows "Unreachable"),
 `techIcons` (Toolkit item → icon slug), `techMarquee` (two rows; `icon: null` → ✦ + text,
 used for OpenAI/Azure/Oracle which Simple Icons doesn't carry), `techIconSrc(slug)`.
 
@@ -149,8 +152,11 @@ used for OpenAI/Azure/Oracle which Simple Icons doesn't carry), `techIconSrc(slu
     Claude (Haiku default, switchable provider), grammy bot, Docker Compose, nginx,
     Oracle free-tier VM, nightly rclone backups to Google Drive. See its
     `docs/TECHNICAL_OVERVIEW.md` and `docs/FEATURES_AND_USAGE.md` for more detail.
-  - `pr-review-agent` → PR reviewer v1 (Node/Express + React, 3 Claude Sonnet agents).
-  - `ai-code-reviewer` → PR reviewer v2 (FastAPI, Sonnet 4.5 + Haiku 4.5 via asyncio).
+  - `pr-review-agent` → the LIVE reviewer at review.buildwithamar.com (Node/Express + React,
+    3 Claude agents: security, quality, explanation). Its own UI calls itself "v2" — so the
+    site avoids version numbers and says "live: Node; in progress: Python rebuild".
+  - `ai-code-reviewer` → the Python/FastAPI rebuild (Sonnet 4.5 + Haiku 4.5 via asyncio).
+    NOT deployed yet; described on the card as "in progress".
   - `Recomendations` → Project Risk Monitor (FastAPI, background scoring, pgvector,
     gemini-embedding-001 @256 dims, Gemini 2.5 Flash, TOP_K=3, live dashboard).
   - `Desktop\Amar Learning\my-fullstack-app` → Kubernetes CI/CD lab.

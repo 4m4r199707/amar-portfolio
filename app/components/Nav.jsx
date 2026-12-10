@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { profile, features } from "../data/profile";
 
 const links = [
+  { href: "#live", label: "Live" },
   { href: "#about", label: "About" },
   { href: "#work", label: "Work" },
   { href: "#projects", label: "Projects" },
