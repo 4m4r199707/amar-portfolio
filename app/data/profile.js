@@ -33,7 +33,7 @@ export const profile = {
 export const stats = [
   { value: "07+", label: "Years shipping full-stack" },
   { value: "75%", label: "API latency cut on PEAQ" },
-  { value: "~400", label: "Active projects on the platform I lead" },
+  { value: "450+", label: "Active projects on the platform I lead" },
   { value: "69K", label: "Lines of TypeScript in FinCircle, built solo" },
 ];
 
@@ -49,14 +49,16 @@ export const experience = [
     logo: { src: `${base}/images/logos/tredence.svg`, h: 26 },
     role: "Associate Manager · Platform Engineering",
     points: [
-      "Platform lead for PEAQ (~400 active projects): own architecture, Node.js/Express services, PostgreSQL, the React front end and Azure infrastructure (AKS, Functions, Key Vault).",
+      "Platform lead for PEAQ (450+ active projects): own architecture, Node.js/Express services, PostgreSQL, the React front end and Azure infrastructure (AKS, Functions, Key Vault).",
       "Cut API latency by 75% (20s to under 5s) through stored-procedure and query optimisation — indexing, function caching and EXPLAIN ANALYZE-driven tuning.",
-      "Architected and built the PEAQ Microsoft Teams bot as sole engineer: proactive Monday/Friday health check-ins, role-aware routing for project leads and account heads, and GPT-4o risk and action-item generation — on Azure Functions inside a locked-down VNet.",
+      "Architected PEAQ IQ, a multi-agent onboarding and risk engine: an orchestrator runs parallel accelerator and risk sub-agents, results are staged CQRS-style so the UI opens instantly, and nothing reaches production data without validation, confidence gates, deterministic scoring and a human's approval.",
+      "Built PEAQ Assist in Microsoft Teams as sole engineer: six weekly proactive governance workflows for project leads and delivery heads, role-aware routing and GPT-4o risk and action items — on Azure Functions inside a locked-down VNet.",
+      "Designed secure service-to-service tools that let an enterprise LLM orchestrator act on PEAQ's encrypted project data through deterministic, confirm-before-commit actions instead of free-form SQL.",
       "Designed hierarchical RBAC across org, vertical, account, project and practice scopes.",
       "Led the RCA and fix for intermittent 503s on AKS — autoscaler evictions, rogue CronJobs, probe and middleware ordering, secret-sync timing — and hardened scheduled jobs with PostgreSQL advisory locks.",
-      "Building AI-driven accelerator recommendations from project scope data.",
+      "Led client-satisfaction survey automation across 450+ projects: a database-backed dispatch queue that respects strict third-party rate limits, checkpointed retries that resume safely mid-batch, and no personal data leaving the platform.",
     ],
-    tags: ["Node.js", "React", "PostgreSQL", "Azure", "AKS", "GPT-4o", "Entra ID"],
+    tags: ["Node.js", "React", "PostgreSQL", "Azure", "AKS", "Databricks", "GPT-4o", "LLM agents"],
   },
   {
     period: "Mar 2022 — Mar 2025",
@@ -135,22 +137,32 @@ export const projects = [
     kind: "Multi-agent PR reviewer",
     status: "LIVE",
     summary:
-      "Live now: paste a function or a git diff and three Claude agents review it in parallel — security, code quality and a plain-English explanation — on Node, Express and React. In progress: a leaner Python rebuild that listens for GitHub pull requests, runs Claude Sonnet and Haiku side by side, matches findings by vulnerability type and line proximity, splits them into high-confidence and needs-review, and posts the verdict back to the PR.",
+      "Live web sandbox: paste a function or a git diff and three Claude agents review it in parallel — security, code quality and a plain-English explanation — on Node, Express and React. Next module: a GitHub pull-request engine that runs Claude Sonnet and Haiku side by side, merges their findings by vulnerability type and line proximity into high-confidence and needs-review, and posts the verdict back to the PR.",
     stack: ["Node.js", "Express", "React", "Claude", "Python", "FastAPI", "Docker", "Nginx"],
     href: "https://review.buildwithamar.com",
   },
   {
     id: "03",
-    name: "PEAQ Teams Bot",
-    kind: "Enterprise AI assistant",
-    status: "PROD",
+    name: "PEAQ IQ",
+    kind: "Multi-agent onboarding & risk engine",
+    status: "ENTERPRISE",
     summary:
-      "Pings project leads every Monday and Friday with a pre-filled health card, routes each user by role, and turns project data into GPT-4o risks and action items — all from an Azure Function wired into a firewalled cluster.",
-    stack: ["Teams SDK", "Azure Functions", "VNet", "Node.js", "GPT-4o", "PostgreSQL"],
+      "When a project lands on PEAQ, an onboarding agent orchestrates parallel accelerator and risk sub-agents, grounded in the project's scope and contract data. Reads are CQRS-style — the UI opens instantly from a staging store refreshed by lock-safe delta jobs or an on-demand re-analysis — and the AI never writes to production tables: every output passes catalog validation, confidence gates and deterministic impact × likelihood scoring, then waits for a human to approve, with provenance and dismissal memory kept.",
+    stack: ["Node.js", "PostgreSQL", "LLM agents", "Structured outputs", "Human-in-the-loop", "Azure"],
     href: "",
   },
   {
     id: "04",
+    name: "PEAQ Assist",
+    kind: "Enterprise AI assistant & agent tools",
+    status: "PROD",
+    summary:
+      "PEAQ's assistant in Microsoft Teams runs six weekly governance workflows — health check-ins, unassigned-lead detection, soft escalations, red-status alerts and co-lead sync — routes every card by role, and turns project data into GPT-4o risks and action items from an Azure Function inside a firewalled network. It also exposes PEAQ as a secure service-to-service tool provider to an enterprise LLM orchestrator: because key fields are AES-256 encrypted, naive text-to-SQL can't work, so conversational intent resolves to deterministic, confirm-before-commit Adaptive Cards.",
+    stack: ["Teams SDK", "Azure Functions", "VNet", "Node.js", "GPT-4o", "PostgreSQL"],
+    href: "",
+  },
+  {
+    id: "05",
     name: "Project Risk Monitor",
     kind: "RAG service",
     status: "POC",
@@ -159,34 +171,14 @@ export const projects = [
     stack: ["Python", "FastAPI", "pgvector", "Gemini 2.5 Flash", "gemini-embedding-001", "Docker"],
     href: "",
   },
-  {
-    id: "05",
-    name: "Kubernetes CI/CD Lab",
-    kind: "DevOps playground",
-    status: "LAB",
-    summary:
-      "A React and Express app containerised with Docker and shipped through separate GitHub Actions pipelines for frontend and backend into Kubernetes deployments behind an ingress.",
-    stack: ["Docker", "Kubernetes", "GitHub Actions", "React", "Express"],
-    href: "",
-  },
-  {
-    id: "06",
-    name: "WiFi Hotspot Radar",
-    kind: "Desktop tool",
-    status: "TOOL",
-    summary:
-      "A cross-platform radar that sweeps nearby networks and plots them by signal strength on a live canvas.",
-    stack: ["Python", "Canvas"],
-    href: "",
-  },
 ];
 
 export const stack = [
-  { group: "AI", items: ["Claude API", "OpenAI API", "Gemini API", "AI agents", "RAG", "pgvector"] },
+  { group: "AI", items: ["Claude API", "OpenAI API", "Gemini API", "AI agents", "RAG", "pgvector", "Structured outputs", "Guardrails & HITL"] },
   { group: "Backend", items: ["Node.js", "Express", "TypeScript", "Python", "FastAPI", "PostgreSQL"] },
   { group: "Frontend", items: ["React", "Redux", "Next.js", "Angular", "HTML / CSS"] },
   { group: "Security", items: ["Entra ID SSO", "RBAC", "JWT", "AES-256-CBC", "Key Vault", "OWASP"] },
-  { group: "Cloud", items: ["Azure", "AKS", "Functions", "Docker", "Kubernetes", "Nginx", "Oracle Cloud", "GitHub Actions"] },
+  { group: "Cloud", items: ["Azure", "AKS", "Functions", "Docker", "Kubernetes", "Nginx", "Oracle Cloud", "Databricks", "GitHub Actions", "Azure OIDC"] },
 ];
 
 export const offline = [
@@ -272,4 +264,11 @@ export const liveApps = [
     access: "Open — try it",
     stack: ["Node.js", "Express", "React", "Claude"],
   },
+];
+
+// Recognitions at Tredence (from Amar's Recognitions record + Dec 2026 award he added).
+export const recognitions = [
+  { title: "VP Group Excellence Award", detail: "Eli Lilly — GenAI", when: "Jan 2025" },
+  { title: "Pat on the Back ×5", detail: "Tredence recognition award", when: "Apr 2023 · Feb 2024 · Jun 2024 · Sep 2025 · Dec 2026" },
+  { title: "Hackfest", detail: "Tredence internal hackathon", when: "2024" },
 ];

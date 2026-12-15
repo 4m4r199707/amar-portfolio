@@ -128,7 +128,7 @@ render as red dots. The source image must be a square crop centred on the person
 Exports: `features`, `profile`, `stats`, `about`, `experience`, `projects`, `stack`, `offline`,
 `liveApps` (production apps for "[00] Live now" — ONLY list things actually deployed and
 reachable; each card shows real ping status, so a dead app shows "Unreachable"),
-`techIcons` (Toolkit item → icon slug), `techMarquee` (two rows; `icon: null` → ✦ + text,
+`recognitions` (awards shown under Experience), `techIcons` (Toolkit item → icon slug), `techMarquee` (two rows; `icon: null` → ✦ + text,
 used for OpenAI/Azure/Oracle which Simple Icons doesn't carry), `techIconSrc(slug)`.
 
 - `profile.links` — github, site, linkedin, email, resume. Any empty string hides its button.
@@ -186,6 +186,18 @@ used for OpenAI/Azure/Oracle which Simple Icons doesn't carry), `techIconSrc(slu
   architecture diagram — FinCircle's TECHNICAL_OVERVIEW has the material.
 - Screenshots or short screen recordings on the FinCircle and PR-reviewer cards.
 - A "Writing / Notes" section if he starts building in public.
+
+## 7b. Content decisions (2026-12-15, from an external portfolio review)
+- **Tredence work is described at pattern level only.** Product names PEAQ / PEAQ IQ /
+  PEAQ Assist are OK. Do NOT publish internal system names (e.g. the enterprise LLM
+  orchestrator's name), table names, or specific security controls/VAPT findings.
+- PEAQ scale is **450+** active projects (stat, Experience bullet, meta description).
+- Project cards: FinCircle, AI Code Reviewer, PEAQ IQ (ENTERPRISE), PEAQ Assist (PROD),
+  Project Risk Monitor. WiFi Hotspot Radar and the Kubernetes CI/CD lab were removed on purpose.
+- Recognitions: VP Group Excellence Award (Eli Lilly — GenAI, Jan 2025); Pat on the Back ×5
+  (Apr 2023, Feb 2024, Jun 2024, Sep 2025, Dec 2026); Hackfest 2024. Source: Amar's
+  Recognitions PDF (on his work laptop, not in this repo) + the Dec 2026 award he told us.
+- Contact's 4th button is "See live apps" (#live) instead of a link to this same site.
 
 ## 8. Conventions for future edits
 - Content change → edit `app/data/profile.js` only.

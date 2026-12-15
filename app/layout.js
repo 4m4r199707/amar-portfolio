@@ -14,7 +14,7 @@ export const metadata = {
   metadataBase: new URL("https://buildwithamar.com"),
   title: "Amar Kumara — Full-stack engineer & AI builder",
   description:
-    "Senior Software Engineer and Platform Lead at Tredence. Full-stack (Node, React, PostgreSQL, Azure) building AI agents into enterprise platforms.",
+    "Associate Manager, Platform Engineering at Tredence — leads PEAQ (450+ active projects) and ships production AI agents. Node.js, TypeScript, Python, React, PostgreSQL, Azure.",
   openGraph: {
     title: "Amar Kumara — Full-stack engineer & AI builder",
     description: "Platforms that survive production. Agents that make them smarter.",

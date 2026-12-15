@@ -19,6 +19,7 @@ import {
   features,
   techIcons,
   techIconSrc,
+  recognitions,
 } from "./data/profile";
 
 function Label({ n, children }) {
@@ -221,6 +222,18 @@ export default function Home() {
               </Reveal>
             ))}
           </ol>
+          <div className="recog">
+            <span className="logo-strip-k">Recognitions</span>
+            <ul>
+              {recognitions.map((r, i) => (
+                <Reveal as="li" key={r.title} delay={i * 80} className="recog-item">
+                  <span className="recog-title">{r.title}</span>
+                  <span className="recog-detail">{r.detail}</span>
+                  <span className="recog-when">{r.when}</span>
+                </Reveal>
+              ))}
+            </ul>
+          </div>
         </section>
 
         {/* ───────── PROJECTS ───────── */}
@@ -343,8 +356,8 @@ export default function Home() {
             <a href={links.github} target="_blank" rel="noreferrer" className="btn btn-ghost">
               GitHub <Arrow />
             </a>
-            <a href={links.site} target="_blank" rel="noreferrer" className="btn btn-ghost">
-              buildwithamar.com <Arrow />
+            <a href="#live" className="btn btn-ghost">
+              See live apps <Arrow />
             </a>
           </div>
         </section>
