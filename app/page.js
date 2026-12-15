@@ -7,6 +7,7 @@ import CountUp from "./components/CountUp";
 import Scramble from "./components/Scramble";
 import Effects from "./components/Effects";
 import LiveApps from "./components/LiveApps";
+import ArchButton from "./components/ArchButton";
 import portrait from "../public/images/amar-portrait.jpg";
 import {
   profile,
@@ -241,13 +242,9 @@ export default function Home() {
           <Label n="03">Selected projects</Label>
           <div className="projects">
             {projects.map((p, i) => {
-              const Card = p.href ? "a" : "div";
               return (
                 <Reveal key={p.id} delay={(i % 2) * 80} className={i === 0 || (i === projects.length - 1 && (projects.length - 1) % 2 === 1) ? "span-2" : ""}>
-                  <Card
-                    className={`project ${p.href ? "is-link" : ""}`}
-                    {...(p.href ? { href: p.href, target: "_blank", rel: "noreferrer" } : {})}
-                  >
+                  <div className={`project ${p.href ? "is-link" : ""}`}>
                     <div className="project-top">
                       <span className="project-id">{p.id}</span>
                       <span className={`badge badge-${p.status.toLowerCase()}`}>
@@ -263,12 +260,18 @@ export default function Home() {
                         <span key={s}>{s}</span>
                       ))}
                     </div>
-                    {p.href && (
-                      <span className="project-go">
-                        Visit <Arrow />
-                      </span>
+                    {(p.href || p.arch) && (
+                      <div className="project-actions">
+                        {p.href && (
+                          // Stretched link: its ::after covers the whole card, so the card stays clickable.
+                          <a className="project-go project-link" href={p.href} target="_blank" rel="noreferrer">
+                            Visit <Arrow />
+                          </a>
+                        )}
+                        {p.arch && <ArchButton id={p.arch} name={p.name} />}
+                      </div>
                     )}
-                  </Card>
+                  </div>
                 </Reveal>
               );
             })}

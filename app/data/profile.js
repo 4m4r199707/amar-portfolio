@@ -123,6 +123,7 @@ export const experience = [
 export const projects = [
   {
     id: "01",
+    arch: "fincircle",
     name: "FinCircle",
     kind: "AI-powered household finance platform",
     status: "LIVE",
@@ -143,6 +144,7 @@ export const projects = [
   },
   {
     id: "03",
+    arch: "peaq-iq",
     name: "PEAQ IQ",
     kind: "Multi-agent onboarding & risk engine",
     status: "ENTERPRISE",
@@ -153,6 +155,7 @@ export const projects = [
   },
   {
     id: "04",
+    arch: "peaq-assist",
     name: "PEAQ Assist",
     kind: "Enterprise AI assistant & agent tools",
     status: "PROD",
@@ -272,3 +275,167 @@ export const recognitions = [
   { title: "Pat on the Back ×5", detail: "Tredence recognition award", when: "Apr 2023 · Feb 2024 · Jun 2024 · Sep 2025 · Dec 2026" },
   { title: "Hackfest", detail: "Tredence internal hackathon", when: "2024" },
 ];
+
+// Architecture diagrams behind "View architecture" on project cards (projects[].arch).
+// FinCircle: from the Expense Tracker repo's docs/TECHNICAL_OVERVIEW.md.
+// PEAQ: PATTERN LEVEL ONLY (see CLAUDE.md 7b) — no internal system/table names, no
+// specific security controls.
+// stages run left → right (top → bottom on phones); `hot` nodes get the red accent.
+export const architectures = {
+  fincircle: {
+    title: "FinCircle",
+    sub: "One 1 GB Oracle Cloud VM · Docker Compose · nightly off-site backups",
+    stages: [
+      {
+        label: "Clients",
+        nodes: [
+          { t: "Web app", s: "React 19 SPA · offline-first (IndexedDB)" },
+          { t: "Telegram", s: "Quick entry · reaches the bot via Telegram's API, not Nginx" },
+        ],
+      },
+      {
+        label: "Edge",
+        nodes: [{ t: "Nginx", s: "Only public entrypoint · TLS · static SPA + /api proxy", hot: true }],
+      },
+      {
+        label: "Services · localhost only",
+        nodes: [
+          { t: "API", s: "Express + Zod · auth, roles, AI quota" },
+          { t: "Telegram bot", s: "grammy · long-polls Telegram, no inbound port" },
+        ],
+      },
+      {
+        label: "Data & AI",
+        nodes: [
+          { t: "PostgreSQL 16", s: "localhost only · migrations ledger" },
+          { t: "Claude Haiku", s: "Aggregates only · on explicit tap", hot: true },
+          { t: "Price feeds", s: "AMFI NAV · Yahoo Finance" },
+        ],
+      },
+    ],
+    pipeline: "git push → path-filtered CI jobs → SPA built in runner, rsynced as static files → API / bot containers rebuilt → migrations run",
+    tradeoffs: [
+      {
+        h: "Offline-first without background sync",
+        d: "Every expense gets a client-generated UUID and is saved as an idempotent upsert, so a retried sync can never duplicate. Sync runs on open, focus and reconnect — iOS Safari has no Background Sync, and that trade-off was taken knowingly.",
+      },
+      {
+        h: "AI that can't surprise you",
+        d: "The model is never called on page load — every insight is an explicit tap. Only aggregated numbers leave the server, quota is spent only after a successful call, and every AI feature falls back to a manual path if the key is missing.",
+      },
+      {
+        h: "Built for a 1 GB box",
+        d: "Only Nginx faces the internet; the SPA is built in CI and served as plain files, so the VM never runs Node for the frontend. Deploy jobs are path-filtered and serialised — two parallel builds once starved the single core.",
+      },
+    ],
+  },
+
+  "peaq-iq": {
+    title: "PEAQ IQ",
+    sub: "Multi-agent onboarding & risk engine · enterprise, pattern-level view",
+    stages: [
+      {
+        label: "Triggers",
+        nodes: [
+          { t: "Project created / updated" },
+          { t: "Delta job", s: "Scheduled · lock-safe across instances" },
+          { t: "Re-analyse", s: "On demand" },
+        ],
+      },
+      {
+        label: "Orchestrate",
+        nodes: [{ t: "Onboarding agent", s: "Plans the run, fans out", hot: true }],
+      },
+      {
+        label: "Sub-agents · parallel",
+        nodes: [
+          { t: "Accelerator agent", s: "Matches reusable accelerators" },
+          { t: "Risk agent", s: "Delivery risks & root causes" },
+          { t: "Grounding", s: "Project scope + synced contract data" },
+        ],
+      },
+      {
+        label: "Guardrails",
+        nodes: [
+          { t: "Catalog validation", s: "Only known items survive" },
+          { t: "Confidence gate", s: "Threshold set in config" },
+          { t: "Deterministic scoring", s: "Impact × likelihood", hot: true },
+        ],
+      },
+      {
+        label: "Read model → human",
+        nodes: [
+          { t: "Staging store", s: "UI opens instantly — no LLM wait" },
+          { t: "Human review", s: "Approve or dismiss", hot: true },
+          { t: "Production records", s: "With AI provenance" },
+        ],
+      },
+    ],
+    pipeline: "AI proposes → guardrails filter → staging holds → a person approves → only then does it touch production data",
+    tradeoffs: [
+      {
+        h: "Precompute, don't prompt on open",
+        d: "Reads and writes are split CQRS-style: the drawer reads a staging store, so opening it costs zero LLM latency. The price is freshness, paid back with delta jobs and an on-demand re-analysis.",
+      },
+      {
+        h: "AI proposes, people commit",
+        d: "The agents never write to production tables. Everything waits for a human, approved items carry provenance, and dismissals are remembered so the same suggestion doesn't come back.",
+      },
+      {
+        h: "Deterministic where it matters",
+        d: "The model extracts and suggests; risk severity comes from a fixed impact × likelihood formula, and thresholds live in configuration — consistent, explainable, and tunable without a redeploy.",
+      },
+    ],
+  },
+
+  "peaq-assist": {
+    title: "PEAQ Assist",
+    sub: "Teams assistant & agent tools · enterprise, pattern-level view",
+    stages: [
+      {
+        label: "Triggers",
+        nodes: [
+          { t: "Six weekly schedules", s: "Check-ins, escalations, red alerts" },
+          { t: "Enterprise LLM orchestrator", s: "A user asks in conversation" },
+        ],
+      },
+      {
+        label: "Secure boundary",
+        nodes: [
+          { t: "Azure Function", s: "Inside a locked-down VNet", hot: true },
+          { t: "Service-to-service tools", s: "Narrow, typed, permission-checked" },
+        ],
+      },
+      {
+        label: "PEAQ core",
+        nodes: [
+          { t: "PEAQ services", s: "Node.js · PostgreSQL" },
+          { t: "Encrypted fields", s: "AES-256 at rest" },
+          { t: "GPT-4o", s: "Risks & action items" },
+        ],
+      },
+      {
+        label: "Delivery",
+        nodes: [
+          { t: "Teams Adaptive Cards", s: "Routed by role" },
+          { t: "Confirm before commit", s: "The card does the write", hot: true },
+        ],
+      },
+    ],
+    pipeline: "schedule or conversation → secure boundary → PEAQ data (decrypted server-side) → role-routed card → user confirms → write",
+    tradeoffs: [
+      {
+        h: "Tools, not text-to-SQL",
+        d: "Key fields are AES-256 encrypted, so SQL generated by a model would be both useless and risky. The orchestrator gets narrow, typed tools that return permission-filtered results instead.",
+      },
+      {
+        h: "Conversation proposes, a card commits",
+        d: "Free-form intent is resolved into a deterministic Adaptive Card that the user confirms. The language model never performs a write on its own.",
+      },
+      {
+        h: "Proactive beats on-demand",
+        d: "Six scheduled workflows bring the right card to the right role — leads and delivery heads — instead of waiting for someone to remember to check, all from inside a firewalled network.",
+      },
+    ],
+  },
+};

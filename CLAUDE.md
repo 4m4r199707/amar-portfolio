@@ -71,6 +71,7 @@ app/
     Scramble.jsx         ← section labels decode from ASCII glyphs on first view
     TechMarquee.jsx      ← two-row tech-logo marquee in Toolkit (pure CSS)
     LiveApps.jsx         ← "[00] Live now" cards; pings each app from the visitor's browser
+    ArchButton.jsx       ← "View architecture" button + <dialog> diagram and 3 trade-offs
     RideForm.jsx         ← ride-invite form (hidden while features.ride is false)
 public/
   (CV removed from public/ — it contained a phone number; resume link is "")
@@ -128,11 +129,16 @@ render as red dots. The source image must be a square crop centred on the person
 Exports: `features`, `profile`, `stats`, `about`, `experience`, `projects`, `stack`, `offline`,
 `liveApps` (production apps for "[00] Live now" — ONLY list things actually deployed and
 reachable; each card shows real ping status, so a dead app shows "Unreachable"),
-`recognitions` (awards shown under Experience), `techIcons` (Toolkit item → icon slug), `techMarquee` (two rows; `icon: null` → ✦ + text,
+`recognitions` (awards shown under Experience), `architectures` (diagram data keyed by
+`projects[].arch`: stages → nodes {t, s, hot}, a pipeline line, 3 tradeoffs {h, d}; FinCircle's
+comes from Expense Tracker docs/TECHNICAL_OVERVIEW.md, PEAQ ones are pattern-level only), `techIcons` (Toolkit item → icon slug), `techMarquee` (two rows; `icon: null` → ✦ + text,
 used for OpenAI/Azure/Oracle which Simple Icons doesn't carry), `techIconSrc(slug)`.
 
 - `profile.links` — github, site, linkedin, email, resume. Any empty string hides its button.
-- `projects[].href` — empty string → card is not a link and shows no "Visit".
+- `projects[].href` — empty string → card is not a link and shows no "Visit". Cards are
+  divs; the Visit link is a stretched link (::after covers the card) so the "View architecture"
+  button can sit inside without nesting interactive elements.
+- `projects[].arch` — key into `architectures`; adds the "View architecture" button.
 - `projects[].status` — free text badge; `LIVE` gets the blinking dot.
 - `experience[]` — `points` and `tags` may be empty arrays. `logo: { src, h }` (h = px height
   in the strip) or `null` → company name shown as a Doto wordmark. Logos live in
