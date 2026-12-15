@@ -8,6 +8,7 @@ import Scramble from "./components/Scramble";
 import Effects from "./components/Effects";
 import LiveApps from "./components/LiveApps";
 import ArchButton from "./components/ArchButton";
+import DotGlobe from "./components/DotGlobe";
 import portrait from "../public/images/amar-portrait.jpg";
 import {
   profile,
@@ -340,6 +341,8 @@ export default function Home() {
         {/* ───────── CONTACT ───────── */}
         <section id="contact" className="wrap section contact">
           <Label n={features.ride ? "07" : "06"}>Contact</Label>
+          <div className="contact-grid">
+          <div className="contact-main">
           <Reveal as="h2" className="contact-title">
             Let&apos;s build something
             <br />
@@ -362,6 +365,14 @@ export default function Home() {
             <a href="#live" className="btn btn-ghost">
               See live apps <Arrow />
             </a>
+          </div>
+          </div>
+          <div className="contact-globe">
+            <DotGlobe />
+            <p className="globe-caption">
+              Based in {profile.location} · working with teams anywhere
+            </p>
+          </div>
           </div>
         </section>
       </main>

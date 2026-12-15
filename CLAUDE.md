@@ -35,6 +35,9 @@ to https://buildwithamar.com (~2 min, see the Actions tab) — see section 9.
   `space-grotesk` (body), `space-mono` (labels). No Google Fonts requests.
 - No UI libraries, no animation libraries. Animations are CSS keyframes +
   one IntersectionObserver (`Reveal`) + one canvas (`DotPortrait`).
+- **One exception: `three`** (three.js), used only by `DotGlobe.jsx` and loaded with a
+  dynamic `import("three")` when the Contact section nears the viewport — it must stay
+  out of the first-load bundle (check `First Load JS` for `/` stays ~100 kB after a build).
 
 ```
 npm install
@@ -73,6 +76,9 @@ app/
     LiveApps.jsx         ← "[00] Live now" cards; pings each app from the visitor's browser
     ArchButton.jsx       ← "View architecture" button + <dialog> diagram and 3 trade-offs
     RideForm.jsx         ← ride-invite form (hidden while features.ride is false)
+    DotGlobe.jsx         ← 3D dot-matrix Earth in Contact: Bengaluru red beacon + label, dots
+                           under the cursor turn red, drag to spin; lazy three.js, pauses off screen
+  data/landMask.js       ← land/sea bitmask for DotGlobe (regenerate with scripts/gen-land-mask.mjs)
 public/
   (CV removed from public/ — it contained a phone number; resume link is "")
   images/amar-portrait.jpg  ← 1000×1000 crop used by DotPortrait
@@ -112,7 +118,9 @@ Keep any new section consistent with these rules:
 - Motion respects `prefers-reduced-motion` (global rule at the bottom of globals.css): no
   counters/scramble (JS checks it), marquee becomes a static wrapped list, no progress bar.
 - Motion vocabulary (keep new effects in this family): dot-matrix lighting up around the
-  cursor on cards, ASCII decode on labels, count-up on numbers, marquees, red hairline progress.
+  cursor on cards, ASCII decode on labels, count-up on numbers, marquees, red hairline progress,
+  3D tilt toward the cursor (`.project`, `.la-card`, `.glyph-frame` via --rx/--ry from
+  Effects.jsx; mouse only, off for reduced motion), and the DotGlobe.
   CSS + IntersectionObserver + one rAF only; no animation libraries.
 - Breakpoints: 960px (hero stacks, 2-col stats), 720px (mobile nav, 1-col projects), 420px.
 - Projects grid: first card spans 2 columns; the last card auto-spans 2 if it would be alone.
